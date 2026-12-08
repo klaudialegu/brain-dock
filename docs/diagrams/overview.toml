@@ -11,7 +11,7 @@ box_height = 80
 [[box]]
 id = "browser"
 label = "Browser"
-sub = ["127.0.0.1 only"]
+sub = ["Opens the app on 127.0.0.1"]
 col = 1
 row = 0
 color = "sage"

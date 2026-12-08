@@ -1,6 +1,6 @@
 # Diagram style
 
-The rules behind the diagrams in [docs/ARCHITECTURE.md](../ARCHITECTURE.md). Each diagram has a small source in [docs/diagrams/](../diagrams/) (`<name>.toml`), and `scripts/render_diagrams.py` draws it as `<name>-light.svg` and `<name>-dark.svg`. `tests/test_diagrams.py` checks every rule below, and fails when a committed SVG doesn't match its source.
+The rules behind the diagrams in [docs/ARCHITECTURE.md](../ARCHITECTURE.md). Each diagram has a small source in [docs/diagrams/](../diagrams/) (`<name>.toml`), and `scripts/render_diagrams.py` draws it as `<name>-light.svg` and `<name>-dark.svg`. `tests/test_diagrams.py` checks the rules below (spacing is set in each source and isn't tested), and fails when a committed SVG doesn't match its source.
 
 ```sh
 uv run python scripts/render_diagrams.py          # redraw after changing a source
@@ -27,7 +27,7 @@ uv run python scripts/render_diagrams.py --check  # exit 1 if a committed SVG is
 ## Shapes and lines
 - **Boxes:** at most 10 per diagram, all the same height, rounded corners. A short bold label and up to two lines of smaller detail text.
 - **Strokes:** 1 px for boxes and arrows. Frames have no stroke, only a fill and a small label.
-- **Arrows:** right angles only, one head each, pointing down or right, and never crossing another arrow or running through a box.
+- **Arrows:** right angles only, one head each, and the head always points down or right; a branch may step sideways on the way. Arrows never cross each other or run through a box.
 - **Planned parts:** dashed boxes and dashed arrows. An arrow to or from a planned box is dashed too.
 
 ## Text

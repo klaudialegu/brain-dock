@@ -137,6 +137,9 @@ def test_planned_parts_are_dashed():
             planned_xy = {(b.x, b.y) for b in d.boxes if b.planned}
             solid_xy = {(b.x, b.y) for b in d.boxes if not b.planned}
             assert planned_xy <= dashed_boxes and not (solid_xy & dashed_boxes), d.name
+            lines = [p for p in root.iter(f"{SVG}path") if p.get("fill") == "none"]
+            dashed_lines = [p for p in lines if p.get("stroke-dasharray")]
+            assert len(dashed_lines) == sum(a.planned for a in d.arrows), (d.name, theme)
         src = rd.tomllib.loads((rd.DIAGRAMS / f"{d.name}.toml").read_text())
         for a in src.get("arrow", []):  # an arrow to or from a planned box is planned
             if a["from"] in planned or a["to"] in planned:
@@ -220,6 +223,19 @@ def test_labels_are_sentence_case():
         texts += [label for label, *_ in d.frames] + [a.label for a in d.arrows if a.label]
         for text in texts:
             assert _sentence_case(text), (d.name, text)
+
+
+def test_fits_880px_wide_with_1px_strokes():
+    """Wider than 880 px and GitHub shrinks the text; everything stays inside the canvas."""
+    for d in diagrams():
+        assert d.width <= 880, d.name
+        shapes = [(b.x, b.y, b.w, b.h) for b in d.boxes] + [f[1:] for f in d.frames]
+        for x, y, w, h in shapes:
+            assert x >= 0 and y >= 0 and x + w <= d.width and y + h <= d.height, d.name
+        for theme in rd.THEMES:
+            root = ET.fromstring(rd.render(d, theme))
+            widths = {float(e.get("stroke-width")) for e in root.iter() if e.get("stroke-width")}
+            assert widths and max(widths) <= 1, (d.name, theme, widths)
 
 
 def test_boxes_sit_on_the_grid():
