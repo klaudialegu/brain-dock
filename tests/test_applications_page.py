@@ -169,7 +169,7 @@ def test_html_in_data_is_escaped(client, session):
 
 @pytest.mark.parametrize(
     ("path", "current"),
-    [("/applications", "Career Radar"), ("/applications/new", "Add application")],
+    [("/applications", "Job Explorer"), ("/applications/new", "Add application")],
 )
 def test_nav_on_every_page_marks_the_current_one(client, path, current):
     html = client.get(path).text
@@ -178,7 +178,7 @@ def test_nav_on_every_page_marks_the_current_one(client, path, current):
     assert f'aria-current="page">{current}</a>' in html  # the module's own sub-nav
 
 
-# --- Career Radar: the job search module's display name (ADR 0012) -----------
+# --- Job Explorer: the `job_search` module's display name (ADR 0012, 0023) ---
 
 
 def test_applications_page_is_career_radar(client, session):
@@ -186,8 +186,8 @@ def test_applications_page_is_career_radar(client, session):
 
     html = client.get("/applications").text
 
-    assert "<h1>Career Radar</h1>" in html
-    assert "Market and skills views are planned." in html
+    assert "<h1>Job Explorer</h1>" in html
+    assert "Trends are planned." in html
     # The Applications heading sits after Pipeline and right above the table it names.
     pipeline = html.index('<h2 id="pipeline-heading">Pipeline</h2>')
     heading = html.index("<h2>Applications</h2>")
@@ -217,7 +217,7 @@ def test_module_pages_title_career_radar(client, session, path):
     html = client.get(path.format(id=application.id, company_id=application.company_id)).text
 
     title = re.search(r"<title>(.*?)</title>", html).group(1)
-    assert title.endswith("Career Radar · Brain Dock"), title
+    assert title.endswith("Job Explorer · Brain Dock"), title
 
 
 # --- Startup never touches the real database ---------------------------------

@@ -22,5 +22,5 @@ Brain Dock runs on the user's own computer, and its data stays there.
 - Good: personal data never leaves the machine unless the user turns on a named, opt-in feature, and each of those is listed with what it sends.
 - Good: no server to run, patch or pay for.
 - Trade-off: one computer only; there's no sync between devices.
-- Trade-off: backups are the user's job (`uv run python -m brain_dock.export`), and today they cover Career Radar only.
+- Trade-off: backups are the user's job (`uv run python -m brain_dock.export`), and today they cover Job Explorer only.
 - Trade-off: binding to `127.0.0.1` is a documented command, not code (a Known gap in THREAT_MODEL.md).

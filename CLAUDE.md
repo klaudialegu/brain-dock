@@ -1,7 +1,7 @@
 # Brain Dock: project rules for Claude
 
 ## What this is
-Brain Dock is a modular personal daily-efficiency assistant: a small local-first core plus modules. Career Radar (code name `job_search`: the job market, skills in demand, interesting roles) is the first module, the inbox the second, To do (`todo`) the third and the Scratchpad (`scratchpad`) the fourth; a daily brief and projects and learning are planned. Code names stay; display names are wording (ADR 0012).
+Brain Dock is a modular personal daily-efficiency assistant: a small local-first core plus modules. Job Explorer (code name `job_search`: saved roles, applications, stages and stats) is the first module, the inbox the second, To do (`todo`) the third and the Scratchpad (`scratchpad`) the fourth; a daily brief and projects and learning are planned. Code names stay; display names are wording (ADR 0012).
 It is built with Claude Code as a pair programmer, in small reviewed slices.
 
 ## Working with me
@@ -89,7 +89,7 @@ Describe features plainly and briefly, as product docs. Never record where an id
 
 ## Map
 - src/brain_dock/core/: the dock (ADR 0007): app factory, storage and migrations, security, web helpers, the Manifest and Card types, the shell (shell.py: rail, Home, Settings, the Brief card; layout.py; palette.py; brief.py, ADR 0016), flash.py (the one-time message bar, ADR 0018), and agents/ (the agent harness, ADR 0008). Never imports a module.
-- src/brain_dock/modules/<name>/: one module each (job_search, shown as Career Radar, is #1): manifest.py, routes, models, its own migrations/, templates/ (loaded as "<name>/..."), static/.
+- src/brain_dock/modules/<name>/: one module each (job_search, shown as Job Explorer, is #1): manifest.py, routes, models, its own migrations/, templates/ (loaded as "<name>/..."), static/.
 - src/brain_dock/brief.py: the daily brief as text, from each enabled module's `Manifest.brief` (ADR 0013). voice.py reads the morning brief aloud (ElevenLabs, opt-in): morning_brief.py writes the script, weather.py (Open-Meteo), ics.py (Runna feed), outbound.py (guarded read-only fetches, keychain, private files).
 - src/brain_dock/registry.py: installed and enabled modules (BRAIN_DOCK_MODULES); the only place that imports modules. main.py composes the app.
 - THREAT_MODEL.md: what's sensitive, what agents may never do, and the code and test ID that enforce each rule. A change that adds sensitive data, an agent capability or an outside service updates it.

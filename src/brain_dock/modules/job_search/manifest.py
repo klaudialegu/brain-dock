@@ -13,12 +13,12 @@ TABLES = ("company", "application", "stageevent")
 
 manifest = Manifest(
     name="job_search",
-    description="Career Radar: applications, saved roles, stages, the pipeline chart and stats.",
+    description="Job Explorer: applications, saved roles, stages, the pipeline chart and stats.",
     home="/applications",
     router=router,
     paths=("/applications", "/companies", "/stages.css"),
     nav=(
-        NavEntry("Career Radar", "/applications"),
+        NavEntry("Job Explorer", "/applications"),
         NavEntry("Add application", "/applications/new"),
         NavEntry("Save a job", "/applications/saved/new"),
     ),
@@ -33,7 +33,7 @@ manifest = Manifest(
     # Job search predates module prefixes; ADR 0007 keeps these names as the documented
     # exception, and the contract test allows exactly these.
     legacy_table_names=TABLES,
-    label="Career Radar",
+    label="Job Explorer",
     color="sage",
     icon="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 12l6-6",
     cards=(CARD,),

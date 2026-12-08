@@ -17,7 +17,7 @@ Some records were written after the decision was made. Their Date is the date of
 | [0009](0009-interested-stage.md) | Saved jobs: the "interested" stage | Accepted |
 | 0010 | Reserved for the read-only email brief | Not written yet |
 | [0011](0011-inbox-writes-stay-in-the-inbox.md) | Inbox approvals write only inbox data | Accepted |
-| [0012](0012-display-names-are-not-module-names.md) | Display names are not module names | Accepted |
+| [0012](0012-display-names-are-not-module-names.md) | Display names are not module names | Accepted; display name changed by 0023 |
 | [0013](0013-spoken-brief-with-elevenlabs.md) | A text brief from module contributions, read aloud by ElevenLabs (opt-in) | Accepted; partly changed by 0014 |
 | [0014](0014-morning-brief.md) | The morning brief: a short spoken script | Accepted |
 | [0015](0015-todo-module.md) | To do, module #3, and the one free-text exception in the brief | Accepted |
@@ -28,5 +28,6 @@ Some records were written after the decision was made. Their Date is the date of
 | [0020](0020-local-only-runtime.md) | Local-only runtime | Accepted |
 | [0021](0021-brief-audio-from-a-today-pointer.md) | Brief audio is played from a pointer to today's cached file | Accepted; not built yet |
 | [0022](0022-how-ai-written-code-is-checked.md) | How AI-written code is checked | Accepted |
+| [0023](0023-job-explorer-display-name.md) | Job Explorer is the display name of `job_search` | Accepted |
 
 Design details behind a record live in [docs/design/](../design/). [THREAT_MODEL.md](../../THREAT_MODEL.md) maps each safety rule to the code and test that enforce it.

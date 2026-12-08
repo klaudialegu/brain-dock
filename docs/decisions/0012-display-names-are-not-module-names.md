@@ -1,5 +1,5 @@
 # 0012. Display names are not module names
-**Status:** Accepted
+**Status:** Accepted; the display name is now Job Explorer ([ADR 0023](0023-job-explorer-display-name.md))
 **Date:** 2026-11-01
 
 ## Context

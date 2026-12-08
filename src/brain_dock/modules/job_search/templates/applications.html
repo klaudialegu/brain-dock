@@ -4,14 +4,14 @@
 {% from "job_search/partials/pipeline_chart.html" import pipeline_chart %}
 {% from "job_search/partials/saved_jobs.html" import saved_jobs %}
 
-{% block title %}Career Radar · Brain Dock{% endblock %}
+{% block title %}Job Explorer · Brain Dock{% endblock %}
 {% block body_class %}page-wide{% endblock %}
 
 {% set track_labels = {"support": "Support", "fde": "FDE", "other": "Other"} %}
 
 {% block content %}
-<h1>Career Radar</h1>
-<p>Keeping an eye on the job market, skills in demand, and interesting roles. Market and skills views are planned.</p>
+<h1>Job Explorer</h1>
+<p>Saved roles and applications, their stages and stats. Trends are planned.</p>
 <p><a class="button" href="/applications/new">Add application</a> <a class="button button-quiet" href="/applications/saved/new">Save a job</a></p>
 
 {% if saved %}

@@ -80,7 +80,7 @@ else
   echo "  MISSING: Home shows the module cards" >&2
   failed=1
 fi
-check "the applications page" "<h1>Career Radar</h1>"
+check "the applications page" "<h1>Job Explorer</h1>"
 check "demo banner" "You're looking at fake demo data"
 check "demo data" "Acme Analytics"
 check "pipeline chart data" 'id="pipeline-data"'

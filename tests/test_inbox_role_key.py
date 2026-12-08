@@ -113,7 +113,7 @@ def test_the_same_role_in_two_emails_is_one_item_with_both_sources_linked(engine
     second = receive(engine, fixture("alert_duplicate_role.eml"))
 
     assert second[0].value == first[0].value  # the same work-item key
-    (role,) = [r for r in roles(engine) if r.title_key.endswith("forward deployed engineer")]
+    (role,) = [r for r in roles(engine) if r.title_key.endswith("platform engineer")]
     with Session(engine) as session:
         sources = session.exec(select(InboxRoleSource).where(InboxRoleSource.role_id == role.id))
         assert len(sources.all()) == 2
