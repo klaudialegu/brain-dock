@@ -4,10 +4,6 @@
 
 **A modular personal daily-efficiency assistant: a small local-first core plus modules you can turn on and off. Built to production standards: tested, secured, and shipped in small reviewed slices.**
 
-![Job Explorer with demo data: saved roles, three stats, a pipeline chart of stages, and the applications table](docs/screenshot.png)
-
-*Job Explorer, with demo data only (fake companies).*
-
 ## Demo
 
 *Coming soon: a short walkthrough recorded with demo data only.*
@@ -22,7 +18,7 @@ BRAIN_DOCK_DB=data/demo.db uv run uvicorn brain_dock.main:app --host 127.0.0.1
 ```
 <!-- quickstart:end -->
 
-Open http://127.0.0.1:8000. Needs [uv](https://docs.astral.sh/uv/). CI runs these exact commands on a fresh clone. To fill the demo's inbox with synthetic job alerts: `uv run python -m brain_dock.modules.inbox.demo`.
+Open http://127.0.0.1:8000. Needs [uv](https://docs.astral.sh/uv/). CI runs these exact commands on a fresh clone. To fill the demo's inbox with synthetic role alerts: `uv run python -m brain_dock.modules.inbox.demo`.
 
 ## Home
 
@@ -38,7 +34,7 @@ Home shows one card per module on a calm grid: a washi-tape label in the module'
 - **Trends** *(planned)*: the roles and skills that come up most in the inbox, over time.
 
 **Inbox**
-- **Triage**: job-alert emails are checked by plain-Python rules first; each suggestion waits for my approve or reject, and every skip keeps its reason. An accepted role links to a prefilled "Save a job" form in Job Explorer; the inbox itself writes nothing there ([ADR 0011](docs/decisions/0011-inbox-writes-stay-in-the-inbox.md)).
+- **Triage**: role-alert emails are checked by plain-Python rules first; each suggestion waits for my approve or reject, and every skip keeps its reason. An accepted role links to a prefilled "Save a job" form in Job Explorer; the inbox itself writes nothing there ([ADR 0011](docs/decisions/0011-inbox-writes-stay-in-the-inbox.md)).
 
 **To do**
 - **Tasks**: Today and Can wait, each with an optional due date, an estimate, and ordered steps with their own minutes. Overdue tasks surface in Today; a task can move between the two.
