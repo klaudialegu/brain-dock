@@ -8,7 +8,7 @@ Some records were written after the decision was made. Their Date is the date of
 |---|---|---|
 | [0001](0001-stack.md) | Stack | Accepted |
 | [0002](0002-uv-for-python-and-dependencies.md) | uv for Python and dependencies | Accepted |
-| [0003](0003-application-tracker-data-model.md) | Application tracker data model | Accepted; partly superseded by 0004 |
+| [0003](0003-application-tracker-data-model.md) | Application tracker data model | Accepted; partly superseded by 0004, `role_track` changed by 0024 |
 | [0004](0004-database-as-source-of-truth.md) | Database as source of truth, with migrations and JSON backups | Accepted |
 | [0005](0005-form-security-on-a-localhost-app.md) | Form security on a localhost app | Accepted |
 | [0006](0006-companies-without-applications.md) | Companies without applications are removed | Accepted |
@@ -29,5 +29,6 @@ Some records were written after the decision was made. Their Date is the date of
 | [0021](0021-brief-audio-from-a-today-pointer.md) | Brief audio is played from a pointer to today's cached file | Accepted; not built yet |
 | [0022](0022-how-ai-written-code-is-checked.md) | How AI-written code is checked | Accepted |
 | [0023](0023-job-explorer-display-name.md) | Job Explorer is the display name of `job_search` | Accepted |
+| [0024](0024-free-text-category.md) | An application's category is optional free text | Accepted |
 
 Design details behind a record live in [docs/design/](../design/). [THREAT_MODEL.md](../../THREAT_MODEL.md) maps each safety rule to the code and test that enforce it.

@@ -9,7 +9,6 @@ from sqlmodel import func, select
 from brain_dock.modules.job_search.models import (
     Application,
     Company,
-    RoleTrack,
     Stage,
     create_application,
     get_or_create_company,
@@ -19,9 +18,9 @@ from brain_dock.modules.job_search.models import (
 from .conftest import BASE_URL, SECRET
 
 
-def add(session, company="Acme Analytics", role="Solutions Engineer", applied=date(2026, 10, 1)):
+def add(session, company="Acme Analytics", role="Data Engineer", applied=date(2026, 10, 1)):
     application = create_application(
-        session, get_or_create_company(session, company), role, RoleTrack.fde, applied
+        session, get_or_create_company(session, company), role, "Platform", applied
     )
     session.commit()
     return application
@@ -31,7 +30,7 @@ def fields(application, **changes):
     values = {
         "company": application.company.name,
         "role_title": application.role_title,
-        "role_track": application.role_track.value,
+        "role_track": application.role_track or "",
         "applied_on": application.applied_on.isoformat(),
         "link": application.link or "",
         "notes": application.notes or "",
@@ -108,8 +107,8 @@ def test_edit_saves_every_field(client, session):
         application,
         fields(
             application,
-            role_title="Forward Deployed Engineer",
-            role_track="support",
+            role_title="Platform Engineer",
+            role_track="Data",
             applied_on="2026-09-30",
             link="https://example.com/jobs/9",
             notes="Updated notes",
@@ -121,8 +120,8 @@ def test_edit_saves_every_field(client, session):
     assert response.headers["location"] == "/applications"
     session.refresh(application)
     assert (application.role_title, application.role_track) == (
-        "Forward Deployed Engineer",
-        "support",
+        "Platform Engineer",
+        "Data",
     )
     assert application.applied_on == date(2026, 9, 30)
     assert (application.link, application.notes) == ("https://example.com/jobs/9", "Updated notes")
@@ -182,7 +181,7 @@ def test_applied_on_can_move_up_to_the_first_later_stage(client, session):
     ("change", "message"),
     [
         ({"link": "javascript:alert(1)"}, "Job link: must be an http:// or https:// URL"),
-        ({"role_track": "astronaut"}, "Track: Input should be"),
+        ({"role_track": "x" * 41}, "Category: String should have at most 40 characters"),
         ({"company": " "}, "Company: String should have at least 1 character"),
     ],
 )
@@ -194,7 +193,7 @@ def test_edit_uses_the_same_validation(client, session, change, message):
     assert response.status_code == 400
     assert message in response.text
     session.refresh(application)
-    assert application.role_track == RoleTrack.fde and application.link is None
+    assert application.role_track == "Platform" and application.link is None
 
 
 # --- Company renames ---------------------------------------------------------
@@ -251,7 +250,7 @@ def test_edit_requires_csrf(client, session):
 
     assert response.status_code == 403
     session.refresh(application)
-    assert application.role_title == "Solutions Engineer"
+    assert application.role_title == "Data Engineer"
 
 
 def test_edit_refuses_a_foreign_origin(client, session):

@@ -140,11 +140,11 @@ def test_brief_is_capped_and_drops_whole_lines():
 def test_brief_uses_only_enabled_modules(session):
     pending_approval(session)
     job_search = registry.INSTALLED["job_search"]
-    loud = replace(job_search, brief=lambda s, d: ["From job search."])
+    loud = replace(job_search, brief=lambda s, d: ["From Job Explorer."])
 
     text = brief.build_brief(session, TODAY, [loud])
 
-    assert "From job search." in text
+    assert "From Job Explorer." in text
     assert "inbox" not in text  # the inbox isn't enabled, so its waiting role isn't read
     assert "waiting" in brief.build_brief(session, TODAY, registry.installed())
 

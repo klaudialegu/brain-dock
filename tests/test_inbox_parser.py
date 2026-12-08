@@ -56,9 +56,7 @@ def test_an_alert_with_several_roles_gives_one_role_each():
         ),
         pytest.param(role_block(location=""), "location", id="location_blank"),
         pytest.param(role_block(location="Hybrid"), "location", id="hybrid_without_city"),
-        pytest.param(
-            role_block(title="Forward Deployed Engineer"), "seniority", id="no_seniority_word"
-        ),
+        pytest.param(role_block(title="Platform Engineer"), "seniority", id="no_seniority_word"),
     ],
 )
 def test_unreadable_values_become_missing_not_guessed(block, field):

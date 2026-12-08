@@ -1,4 +1,4 @@
-"""Job-alert emails into roles. The synthetic alert format is one block per role, blocks
+"""Role-alert emails into roles. The synthetic alert format is one block per role, blocks
 separated by a line of "---", each line "Field: value" (Role, Company, Location, Salary,
 Link). Real alert formats come with real email (Phase 3b).
 

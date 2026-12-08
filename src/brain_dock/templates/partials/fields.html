@@ -13,9 +13,9 @@
 {% if hint %} <span class="optional">({{ hint }})</span>{% endif %}
 {%- endmacro %}
 
-{% macro input(name, label, values, errors, type="text", required=False, hint=None) -%}
+{% macro input(name, label, values, errors, type="text", required=False, hint=None, maxlength=None) -%}
 <label>{{ label }}{{ _hint(hint) }}
-  <input{% if type != "text" %} type="{{ type }}"{% endif %} name="{{ name }}"{% if required %} required{% endif %} value="{{ values.get(name, '') }}"{{ _invalid(name, errors) }}>
+  <input{% if type != "text" %} type="{{ type }}"{% endif %} name="{{ name }}"{% if required %} required{% endif %}{% if maxlength %} maxlength="{{ maxlength }}"{% endif %} value="{{ values.get(name, '') }}"{{ _invalid(name, errors) }}>
   {{ _error(name, errors) }}
 </label>
 {%- endmacro %}

@@ -206,7 +206,7 @@ def test_a_duplicate_key_returns_the_same_item(db_path, tmp_path):
 
 
 @pytest.mark.parametrize(
-    "bad_key", ["Senior Support Engineer at Acme", f"msg-{SECRET}", "abc", "ABCDEF0123456789"]
+    "bad_key", ["Senior Backend Engineer at Acme", f"msg-{SECRET}", "abc", "ABCDEF0123456789"]
 )
 def test_keys_must_be_hashes_never_content(db_path, tmp_path, bad_key):
     runner, _ = make_runner(db_path, tmp_path)

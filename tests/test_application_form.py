@@ -16,8 +16,8 @@ from .conftest import BASE_URL, SECRET
 
 VALID = {
     "company": "Acme Analytics",
-    "role_title": "Forward Deployed Engineer",
-    "role_track": "fde",
+    "role_title": "Platform Engineer",
+    "role_track": "Platform",
     "applied_on": "2026-10-21",
     "link": "https://example.com/jobs/1",
     "notes": "Fake notes",
@@ -56,13 +56,13 @@ def test_valid_form_adds_the_application_and_redirects(client, session):
     app_ = session.exec(select(Application)).one()
     assert (app_.company.name, app_.role_title, app_.role_track) == (
         "Acme Analytics",
-        "Forward Deployed Engineer",
-        "fde",
+        "Platform Engineer",
+        "Platform",
     )
     assert (app_.applied_on, app_.follow_up_on) == (date(2026, 10, 21), date(2026, 10, 28))
     assert app_.current_stage == Stage.applied
     assert [(e.stage, e.happened_on) for e in app_.events] == [(Stage.applied, date(2026, 10, 21))]
-    assert "Forward Deployed Engineer" in client.get("/applications").text
+    assert "Platform Engineer" in client.get("/applications").text
 
 
 def test_blank_optional_fields_are_saved_as_empty(client, session):
@@ -72,9 +72,27 @@ def test_blank_optional_fields_are_saved_as_empty(client, session):
     assert (app_.link, app_.notes, app_.follow_up_on) == (None, None, None)
 
 
+def test_category_is_optional_trimmed_and_blank_shows_a_dash(client, session):
+    post(client, VALID | {"role_title": "Typed", "role_track": "  Platform  "})
+    post(client, VALID | {"role_title": "Blank", "role_track": "   "})
+    left_out = {k: v for k, v in VALID.items() if k != "role_track"}
+    post(client, left_out | {"role_title": "Missing"})
+
+    stored = dict(session.exec(select(Application.role_title, Application.role_track)).all())
+    assert stored == {"Typed": "Platform", "Blank": None, "Missing": None}
+    rows = re.findall(r"<tr>(.*?)</tr>", client.get("/applications").text, re.S)
+    cells = {  # each row's plain cells, found by its "Edit <role> at <company>" link text
+        title: re.findall(r"<td>\s*([^<]*?)\s*</td>", row)
+        for row in rows
+        for title in stored
+        if f" {title} at " in row
+    }
+    assert "Platform" in cells["Typed"] and "—" in cells["Blank"] and "—" in cells["Missing"]
+
+
 def test_company_is_matched_ignoring_case_and_spaces(client, session):
     post(client, VALID)
-    post(client, VALID | {"company": "  acme ANALYTICS ", "role_title": "Support Lead"})
+    post(client, VALID | {"company": "  acme ANALYTICS ", "role_title": "Design Lead"})
 
     assert count(session, Application) == 2
     assert list(session.exec(select(Company.name))) == ["Acme Analytics"]
@@ -92,7 +110,11 @@ def test_new_company_name_is_stored_trimmed(client, session):
 @pytest.mark.parametrize(
     ("change", "field", "message"),
     [
-        ({"role_track": "astronaut"}, "role_track", "Track: Input should be"),
+        (
+            {"role_track": "x" * 41},
+            "role_track",
+            "Category: String should have at most 40 characters",
+        ),
         ({"link": "javascript:alert(1)"}, "link", "Job link: must be an http:// or https:// URL"),
         ({"link": "example.com"}, "link", "Job link: must be an http:// or https:// URL"),
         ({"company": "   "}, "company", "Company: String should have at least 1 character"),
@@ -130,11 +152,12 @@ def test_rejected_form_keeps_what_was_typed(client):
 
 
 def test_typed_values_never_appear_in_logs(client, caplog):
-    marked = {k: f"{SECRET}-{k}" for k in VALID} | {"role_track": "fde"}
+    marked = {k: f"{SECRET}-{k}" for k in VALID}  # Category is free text, so marked too
     caplog.set_level(logging.DEBUG)
 
     post(client, marked)  # invalid: dates and link are nonsense
-    post(client, VALID | {"notes": SECRET, "company": f"{SECRET} Co"})  # valid
+    valid = VALID | {"notes": SECRET, "company": f"{SECRET} Co", "role_track": f"{SECRET} cat"}
+    post(client, valid)  # valid, so the Category reaches the model and the database
 
     assert caplog.records  # the capture works: something was logged
     assert all(SECRET not in r.getMessage() for r in caplog.records)
@@ -142,7 +165,8 @@ def test_typed_values_never_appear_in_logs(client, caplog):
 
 
 def test_error_messages_never_contain_typed_values(client):
-    marked = VALID | {"applied_on": SECRET, "link": f"javascript:{SECRET}", "role_track": SECRET}
+    too_long = f"{SECRET}-" + "x" * 40  # a category is at most 40 characters
+    marked = VALID | {"applied_on": SECRET, "link": f"javascript:{SECRET}", "role_track": too_long}
 
     html = post(client, marked).text
     messages = re.findall(r'<span class="field-error"[^>]*>([^<]*)</span>', html)

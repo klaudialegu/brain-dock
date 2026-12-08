@@ -44,7 +44,7 @@ class Server:
 
 @pytest.fixture(scope="session")
 def e2e_db(tmp_path_factory) -> tuple[Path, Path, str, int]:
-    """Migrate a temp database, load the job search, inbox and to-do demo sets, add a
+    """Migrate a temp database, load the Job Explorer, inbox and to-do demo sets, add a
     marker."""
     temp_root = tmp_path_factory.getbasetemp()
     path = guard_temp_db(tmp_path_factory.mktemp("e2e") / "demo.db", temp_root)  # first line

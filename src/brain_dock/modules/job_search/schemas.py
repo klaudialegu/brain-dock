@@ -4,7 +4,7 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from brain_dock.modules.job_search.models import RoleTrack, Stage
+from brain_dock.modules.job_search.models import CATEGORY_MAX, LEGACY_TRACK_LABELS, Stage
 from brain_dock.modules.job_search.queries import safe_link
 
 
@@ -32,11 +32,16 @@ class ApplicationFields(BaseModel):
 
     company: str = Field(min_length=1)
     role_title: str = Field(min_length=1)
-    role_track: RoleTrack
+    role_track: str | None = Field(default=None, max_length=CATEGORY_MAX)  # "Category"
     applied_on: date
     link: str | None = None
     notes: str | None = None
     follow_up_on: date | None = None
+
+    @field_validator("role_track", mode="before")
+    @classmethod
+    def blank_category_is_none(cls, value):
+        return None if isinstance(value, str) and not value.strip() else value
 
     @field_validator("link")
     @classmethod
@@ -56,6 +61,12 @@ class ApplicationIn(ApplicationFields):
     applied_on: date | None = None
     interested_on: date | None = None
     events: list[EventIn] = []
+
+    @field_validator("role_track", mode="before")
+    @classmethod
+    def legacy_track_is_a_label(cls, value):
+        """Backups from before free-text categories hold support, fde or other (ADR 0024)."""
+        return LEGACY_TRACK_LABELS.get(value, value) if isinstance(value, str) else value
 
     @model_validator(mode="after")
     def events_not_before_applied(self) -> "ApplicationIn":
@@ -96,13 +107,13 @@ class SavedJobForm(BaseModel):
 
     company: str = Field(min_length=1)
     role_title: str = Field(min_length=1)
-    role_track: RoleTrack
+    role_track: str | None = Field(default=None, max_length=CATEGORY_MAX)  # "Category"
     interested_on: date
     link: str | None = None
     notes: str | None = None
     follow_up_on: date | None = None
 
-    @field_validator("link", "notes", "follow_up_on", mode="before")
+    @field_validator("role_track", "link", "notes", "follow_up_on", mode="before")
     @classmethod
     def blank_is_none(cls, value):
         return None if isinstance(value, str) and not value.strip() else value
@@ -138,7 +149,7 @@ class StageForm(EventIn):
 FIELD_LABELS = {
     "company": "Company",
     "role_title": "Role",
-    "role_track": "Track",
+    "role_track": "Category",
     "applied_on": "Applied on",
     "interested_on": "Saved on",
     "link": "Job link",

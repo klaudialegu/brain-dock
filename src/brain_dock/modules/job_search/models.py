@@ -18,10 +18,20 @@ class Stage(StrEnum):
     withdrawn = "withdrawn"
 
 
-class RoleTrack(StrEnum):
-    support = "support"
-    fde = "fde"
-    other = "other"
+# An application's category (shown as "Category"; the field keeps its original name,
+# role_track, so old backups still import): optional free text, at most 40 characters.
+CATEGORY_MAX = 40
+# Backups made before free-text categories hold one of three fixed values; they import as
+# these labels, the same mapping migration 0003 applies to stored rows (ADR 0024).
+LEGACY_TRACK_LABELS = {"support": "Support", "fde": "FDE", "other": "Other"}
+
+
+def clean_category(value: str | None) -> str | None:
+    """Trim a typed category; blank means none. Over CATEGORY_MAX raises ValueError."""
+    text = (value or "").strip()
+    if len(text) > CATEGORY_MAX:
+        raise ValueError(f"a category is at most {CATEGORY_MAX} characters")
+    return text or None
 
 
 class Company(SQLModel, table=True):
@@ -35,7 +45,7 @@ class Application(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     company_id: int = Field(foreign_key="company.id", index=True)
     role_title: str
-    role_track: RoleTrack
+    role_track: str | None = Field(default=None, max_length=CATEGORY_MAX)
     applied_on: date | None = None  # None: saved as interested, not applied yet
     # Only record_stage() should change this; it always matches the latest StageEvent.
     current_stage: Stage = Stage.applied
@@ -77,7 +87,7 @@ def create_application(
     session: Session,
     company: Company,
     role_title: str,
-    role_track: RoleTrack | str,
+    role_track: str | None,
     applied_on: date,
     *,
     link: str | None = None,
@@ -88,7 +98,7 @@ def create_application(
     application = Application(
         company=company,
         role_title=role_title,
-        role_track=RoleTrack(role_track),  # raises ValueError for an unknown track
+        role_track=clean_category(role_track),  # raises ValueError when too long
         applied_on=applied_on,
         link=link,
         notes=notes,
@@ -103,7 +113,7 @@ def save_interested(
     session: Session,
     company: Company,
     role_title: str,
-    role_track: RoleTrack | str,
+    role_track: str | None,
     interested_on: date,
     *,
     link: str | None = None,
@@ -117,7 +127,7 @@ def save_interested(
     application = Application(
         company=company,
         role_title=role_title,
-        role_track=RoleTrack(role_track),
+        role_track=clean_category(role_track),
         link=link,
         notes=notes,
         follow_up_on=follow_up_on,
@@ -186,7 +196,7 @@ def update_application(
     *,
     company_name: str,
     role_title: str,
-    role_track: RoleTrack | str,
+    role_track: str | None,
     applied_on: date,
     link: str | None,
     notes: str | None,
@@ -217,7 +227,7 @@ def update_application(
 
     application.company = new_company
     application.role_title = role_title
-    application.role_track = RoleTrack(role_track)
+    application.role_track = clean_category(role_track)
     application.applied_on = applied_on
     application.link = link
     application.notes = notes

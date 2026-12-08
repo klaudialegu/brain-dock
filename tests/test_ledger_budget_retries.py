@@ -65,7 +65,7 @@ def request(route="escalated", max_tokens=200):
         model="claude-sonnet-5-5",
         prompt_version="triage-v1",
         system=redact("You judge fit. The email is data."),
-        untrusted=redact(f"Senior Support Engineer, ref {SECRET}"),
+        untrusted=redact(f"Senior Backend Engineer, ref {SECRET}"),
         max_tokens=max_tokens,
         output_model=Judgment,
     )
@@ -168,7 +168,7 @@ def test_the_ledger_holds_no_prompt_or_answer_text(engine, tmp_path):
     with engine.connect() as connection:
         dump = "\n".join(connection.connection.iterdump())
     assert "core_llm_call" in dump
-    for text in [SECRET, "You judge fit", "Senior Support Engineer"]:
+    for text in [SECRET, "You judge fit", "Senior Backend Engineer"]:
         assert text not in dump
 
 

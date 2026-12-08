@@ -49,7 +49,7 @@ def export_applications(session: Session) -> dict:
         entry = {
             "company": app.company.name,
             "role_title": app.role_title,
-            "role_track": app.role_track.value,
+            "role_track": app.role_track,  # free text or null (ADR 0024)
         }
         if saved is not None:
             entry["interested_on"] = saved.happened_on.isoformat()

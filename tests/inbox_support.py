@@ -53,7 +53,7 @@ def alert(*blocks: str, message_id: str = "<t-1@jobs.example.com>") -> str:
 
 
 def role_block(
-    title="Senior Forward Deployed Engineer",
+    title="Senior Full Stack Engineer",
     company="Example Corp",
     location="Remote",
     salary="USD 160,000 - 190,000 per year",

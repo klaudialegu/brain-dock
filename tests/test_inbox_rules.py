@@ -68,9 +68,7 @@ def test_a_clear_miss_is_skipped_by_rules(config, role, reason):
     [
         pytest.param(from_alert(salary="Competitive"), "missing_salary", id="salary"),
         pytest.param(from_alert(location=""), "missing_location", id="location"),
-        pytest.param(
-            from_alert(title="Forward Deployed Engineer"), "missing_seniority", id="seniority"
-        ),
+        pytest.param(from_alert(title="Platform Engineer"), "missing_seniority", id="seniority"),
     ],
 )
 def test_missing_data_goes_to_needs_review_never_skipped(config, role, reason):

@@ -6,7 +6,7 @@ import pytest
 from brain_dock.core.agents.gateway import Redacted, redact
 
 JOB = (
-    "Role: Forward Deployed Engineer at Acme Analytics, remote, posted 2026-10-26, "
+    "Role: Platform Engineer at Acme Analytics, remote, posted 2026-10-26, "
     "salary $120,000 to $140,000, 5+ years. https://jobs.example.com/fde/123"
 )
 

@@ -12,7 +12,7 @@ from brain_dock.modules.job_search import export
 from brain_dock.modules.job_search.export import BackupError, export_applications, write_backup
 from brain_dock.modules.job_search.importer import load_applications, rebuild_db
 from brain_dock.modules.job_search.manifest import manifest as job_search
-from brain_dock.modules.job_search.models import Application, Company, RoleTrack, Stage, StageEvent
+from brain_dock.modules.job_search.models import Application, Company, Stage, StageEvent
 
 NOW = datetime(2026, 10, 21, 12, 0, 0)
 
@@ -43,8 +43,8 @@ NOT_EXPORTED = {
 FULL_ENTRIES = [
     {
         "company": "Acme Analytics",
-        "role_title": "Forward Deployed Engineer",
-        "role_track": "fde",
+        "role_title": "Platform Engineer",
+        "role_track": "Platform",
         "applied_on": "2026-09-01",
         "link": "https://example.com/jobs/1",
         "notes": "Fake notes, with ünïcödé.",
@@ -57,15 +57,15 @@ FULL_ENTRIES = [
     },
     {
         "company": "Acme Analytics",
-        "role_title": "Support Lead",
-        "role_track": "support",
+        "role_title": "Design Lead",
+        "role_track": "Data",
         "applied_on": "2026-09-02",
         "events": [],
     },
     {
         "company": "Globex Systems",
-        "role_title": "Solutions Engineer",
-        "role_track": "other",
+        "role_title": "Data Engineer",
+        "role_track": "Other",
         "applied_on": "2026-10-01",
         "link": "http://example.com/jobs/2",
         "notes": "More fake notes",
@@ -123,8 +123,25 @@ def test_round_trip_keeps_everything(full_db, tmp_path):
     restored.dispose()
 
 
+def test_blank_category_round_trips_through_a_backup(tmp_path):
+    source = tmp_path / "blank.json"
+    blank = {k: v for k, v in FULL_ENTRIES[0].items() if k != "role_track"}
+    source.write_text(json.dumps({"applications": [blank]}))
+    engine = engine_at(tmp_path / "blank.db")
+    rebuild_db(engine, load_applications(source))
+
+    backup = write_backup(engine, tmp_path / "backups", now=NOW)
+    assert json.loads(backup.path.read_text())["applications"][0]["role_track"] is None
+    restored = engine_at(tmp_path / "restored.db")
+    rebuild_db(restored, load_applications(backup.path))
+    with Session(restored) as session:
+        assert session.exec(select(Application.role_track)).one() is None
+    engine.dispose()
+    restored.dispose()
+
+
 def test_every_column_is_exported_or_explained():
-    # The backup is job search's: its tables only (the core's audit log isn't exported).
+    # The backup is Job Explorer's: its tables only (the core's audit log isn't exported).
     tables = [SQLModel.metadata.tables[name] for name in job_search.tables]
     columns = {f"{t.name}.{c.name}" for t in tables for c in t.columns}
 
@@ -146,7 +163,7 @@ def test_only_the_creation_applied_event_is_left_out(tmp_path):
         app = Application(
             company=company,
             role_title="Engineer",
-            role_track=RoleTrack.fde,
+            role_track="Platform",
             applied_on=date(2026, 10, 1),
         )
         session.add_all(
@@ -239,7 +256,7 @@ def test_backup_that_fails_validation_is_not_kept(tmp_path):
             Application(
                 company=Company(name="Acme Analytics"),
                 role_title="Engineer",
-                role_track=RoleTrack.fde,
+                role_track="Platform",
                 applied_on=date(2026, 10, 1),
                 link="javascript:alert(1)",
             )

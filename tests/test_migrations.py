@@ -23,7 +23,6 @@ from brain_dock.core.db import (
 )
 from brain_dock.modules.job_search.models import (
     Company,
-    RoleTrack,
     Stage,
     create_application,
     record_stage,
@@ -56,7 +55,7 @@ def legacy_db(engine):
     with Session(engine) as session:
         company = Company(name="Acme Analytics")
         session.add(company)
-        create_application(session, company, "Engineer", RoleTrack.fde, date(2026, 10, 1))
+        create_application(session, company, "Engineer", "Platform", date(2026, 10, 1))
         session.commit()
 
 
@@ -194,8 +193,9 @@ def at_0001_with_rows(engine):
     with Session(engine) as session:
         company = Company(name="Acme Analytics")
         session.add(company)
-        first = create_application(session, company, "Engineer", RoleTrack.fde, date(2026, 9, 1))
-        create_application(session, company, "Support Lead", RoleTrack.support, date(2026, 9, 2))
+        # The fixed values the role_track column held before 0003 (ADR 0024).
+        first = create_application(session, company, "Engineer", "fde", date(2026, 9, 1))
+        create_application(session, company, "Design Lead", "support", date(2026, 9, 2))
         record_stage(session, first, Stage.screen, date(2026, 9, 5), note="Fake note")
         record_stage(session, first, Stage.withdrawn, date(2026, 9, 9))
         session.commit()
@@ -211,28 +211,111 @@ def all_rows(engine):
 
 def test_migration_0002_keeps_every_row(engine):
     at_0001_with_rows(engine)
-    before = all_rows(engine)
+    before = other_rows(engine)  # every column but the category, which 0003 relabels
     assert len(before["stageevent"]) == 4  # rows that point at applications really exist
 
     assert migrate(engine) == "upgraded"
 
     assert revision(engine) == head_revision()
-    assert all_rows(engine) == before
+    assert other_rows(engine) == before
     assert foreign_keys_on(engine)  # switched back on for the connections that follow
     with Session(engine) as session:  # and a saved job now fits
-        save_interested(session, Company(name="Globex"), "Role", RoleTrack.fde, date(2026, 10, 1))
+        save_interested(session, Company(name="Globex"), "Role", "Platform", date(2026, 10, 1))
         session.commit()
+
+
+def _step(engine, action, target: str) -> None:
+    """Move to one revision the way migrate() does: foreign keys off, so batch mode can
+    copy a table that others point at."""
+    with engine.connect() as connection:
+        connection.exec_driver_sql("PRAGMA foreign_keys=OFF")
+        connection.commit()
+        try:
+            with connection.begin():
+                action(_alembic_config(connection), target)
+        finally:
+            connection.exec_driver_sql("PRAGMA foreign_keys=ON")
+            connection.commit()
+
+
+def downgrade(engine, target: str) -> None:
+    _step(engine, command.downgrade, target)
+
+
+def upgrade_to(engine, target: str) -> None:
+    _step(engine, command.upgrade, target)
 
 
 def test_downgrade_refuses_while_saved_jobs_exist(engine):
     migrate(engine)
-    with Session(engine) as session:
-        save_interested(session, Company(name="Acme"), "Role", RoleTrack.fde, date(2026, 10, 1))
+    with Session(engine) as session:  # "Other" is a label 0003 can map back, so 0002 decides
+        save_interested(session, Company(name="Acme"), "Role", "Other", date(2026, 10, 1))
         session.commit()
 
-    with engine.begin() as connection, pytest.raises(RuntimeError, match="1 saved job"):
-        command.downgrade(_alembic_config(connection), "job_search@0001")
+    with pytest.raises(RuntimeError, match="1 saved job"):
+        downgrade(engine, "job_search@0001")
     assert revision(engine) == head_revision()
+
+
+# --- 0003: free-text categories (ADR 0024) ---------------------------------------------
+
+
+OTHER_COLUMNS = (
+    "SELECT id, company_id, role_title, applied_on, current_stage, link, notes, follow_up_on "
+    "FROM application ORDER BY id"
+)
+
+
+def tracks(engine):
+    with engine.connect() as connection:
+        query = "SELECT role_track FROM application ORDER BY id"
+        return [row[0] for row in connection.exec_driver_sql(query)]
+
+
+def other_rows(engine):
+    with engine.connect() as connection:
+        rows = {"application": [tuple(r) for r in connection.exec_driver_sql(OTHER_COLUMNS)]}
+    return rows | {t: all_rows(engine)[t] for t in ("company", "stageevent")}
+
+
+def test_migration_0003_turns_tracks_into_labels(engine):
+    at_0001_with_rows(engine)
+    upgrade_to(engine, "job_search@0002")
+    with Session(engine) as session:  # all three stored values, as a real database has them
+        company = session.exec(select(Company)).one()
+        create_application(session, company, "Analyst", "other", date(2026, 9, 3))
+        session.commit()
+    assert tracks(engine) == ["fde", "support", "other"]
+    before = other_rows(engine)
+
+    assert migrate(engine) == "upgraded"
+
+    assert tracks(engine) == ["FDE", "Support", "Other"]
+    assert other_rows(engine) == before  # every row kept; only the category changed
+    with Session(engine) as session:  # and a blank category now fits
+        company = session.exec(select(Company)).one()
+        create_application(session, company, "Analyst", None, date(2026, 9, 4))
+        session.commit()
+    assert tracks(engine)[-1] is None
+
+
+def test_downgrade_0003_maps_labels_back_and_refuses_other_text(engine):
+    migrate(engine)
+    with Session(engine) as session:
+        create_application(session, Company(name="Acme"), "Engineer", "FDE", date(2026, 9, 1))
+        session.commit()
+
+    downgrade(engine, "job_search@0002")
+    assert tracks(engine) == ["fde"]
+
+    migrate(engine)
+    for category in ("Platform", None):  # text or a blank the old fixed column can't hold
+        with engine.begin() as connection:
+            connection.execute(text("UPDATE application SET role_track = :c"), {"c": category})
+        with pytest.raises(RuntimeError, match="1 application"):
+            downgrade(engine, "job_search@0002")
+        assert revision(engine) == head_revision()
+        assert tracks(engine) == [category]  # refused before changing anything
 
 
 # --- The core's own branch (ADR 0008) ---------------------------------------------------

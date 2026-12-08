@@ -20,7 +20,7 @@ from .inbox_support import alert, fixture, role_block
 KEY = AuditKey(b"k" * 32)
 BASE = (
     "Example Corp",
-    "Senior Forward Deployed Engineer",
+    "Senior Full Stack Engineer",
     "Remote",
     "https://jobs.example.com/view/1",
 )
@@ -47,11 +47,11 @@ def roles(engine):
     "variant",
     [
         pytest.param(
-            ("  EXAMPLE   corp ", "senior forward-deployed engineer", "REMOTE", BASE[3]),
+            ("  EXAMPLE   corp ", "senior full-stack engineer", "REMOTE", BASE[3]),
             id="case_and_spaces",
         ),
         pytest.param(
-            ("Example Corp, Inc.", "Sr. Forward Deployed Engineer", "Remote", BASE[3]),
+            ("Example Corp, Inc.", "Sr. Full Stack Engineer", "Remote", BASE[3]),
             id="company_suffix",
         ),
         pytest.param(
@@ -93,7 +93,7 @@ GH_BASE = (*BASE[:3], "https://boards.example.com/jobs?gh_jid=1")
 @pytest.mark.parametrize(
     "one, other",
     [
-        pytest.param(BASE, (BASE[0], "Senior Solutions Engineer", *BASE[2:]), id="title"),
+        pytest.param(BASE, (BASE[0], "Senior Data Engineer", *BASE[2:]), id="title"),
         pytest.param(BASE, (*BASE[:2], "Hybrid – Example City", BASE[3]), id="location"),
         pytest.param(BASE, (*BASE[:3], "https://jobs.example.com/view/2"), id="link"),
         pytest.param(BASE, ("Sample Systems", *BASE[1:]), id="company"),

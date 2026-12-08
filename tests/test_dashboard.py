@@ -4,7 +4,6 @@ from datetime import date, timedelta
 
 from brain_dock.modules.job_search.charts import pipeline_chart_data, pipeline_summary
 from brain_dock.modules.job_search.models import (
-    RoleTrack,
     Stage,
     create_application,
     get_or_create_company,
@@ -16,7 +15,7 @@ from brain_dock.modules.job_search.stages import STAGES
 
 def add(session, company, role, applied_on, *stages):
     application = create_application(
-        session, get_or_create_company(session, company), role, RoleTrack.fde, applied_on
+        session, get_or_create_company(session, company), role, "Platform", applied_on
     )
     for i, stage in enumerate(stages, start=1):
         record_stage(session, application, stage, applied_on + timedelta(days=i))

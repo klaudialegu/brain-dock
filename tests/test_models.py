@@ -6,7 +6,6 @@ from sqlalchemy.exc import IntegrityError
 from brain_dock.modules.job_search.models import (
     Application,
     Company,
-    RoleTrack,
     Stage,
     StageEvent,
     create_application,
@@ -24,7 +23,7 @@ def acme(session):
 
 @pytest.fixture
 def application(session, acme):
-    app = create_application(session, acme, "Solutions Engineer", RoleTrack.fde, date(2026, 10, 1))
+    app = create_application(session, acme, "Data Engineer", "Platform", date(2026, 10, 1))
     session.commit()
     return app
 
@@ -33,8 +32,8 @@ def test_create_application_saves_all_fields(session, acme):
     app = create_application(
         session,
         acme,
-        "Forward Deployed Engineer",
-        RoleTrack.fde,
+        "Platform Engineer",
+        "Platform",
         date(2026, 10, 1),
         link="https://example.com/jobs/123",
         notes="Referred by a friend",
@@ -45,8 +44,8 @@ def test_create_application_saves_all_fields(session, acme):
 
     assert app.id is not None
     assert app.company.name == "Acme Analytics"
-    assert app.role_title == "Forward Deployed Engineer"
-    assert app.role_track == RoleTrack.fde
+    assert app.role_title == "Platform Engineer"
+    assert app.role_track == "Platform"
     assert app.applied_on == date(2026, 10, 1)
     assert app.link == "https://example.com/jobs/123"
     assert app.notes == "Referred by a friend"
@@ -66,9 +65,11 @@ def test_optional_fields_default_to_none(application):
     assert application.follow_up_on is None
 
 
-def test_unknown_role_track_is_rejected(session, acme):
-    with pytest.raises(ValueError):
-        create_application(session, acme, "Engineer", "astronaut", date(2026, 10, 1))
+def test_role_track_over_40_characters_is_rejected(session, acme):
+    with pytest.raises(ValueError, match="at most 40"):
+        create_application(session, acme, "Engineer", "x" * 41, date(2026, 10, 1))
+    application = create_application(session, acme, "Engineer", "  " + "x" * 40, date(2026, 10, 1))
+    assert application.role_track == "x" * 40  # trimmed first, so exactly 40 fits
 
 
 def test_record_stage_adds_event_and_advances_current_stage(session, application):
@@ -105,11 +106,11 @@ def test_stage_is_stored_as_readable_text(session, application):
 
 
 def test_company_with_two_applications(session, acme):
-    first = create_application(session, acme, "Support Engineer", "support", date(2026, 9, 1))
-    second = create_application(session, acme, "Solutions Engineer", "fde", date(2026, 10, 1))
+    first = create_application(session, acme, "Backend Engineer", "Data", date(2026, 9, 1))
+    second = create_application(session, acme, "Data Engineer", "Platform", date(2026, 10, 1))
     session.commit()
 
-    assert {a.role_title for a in acme.applications} == {"Support Engineer", "Solutions Engineer"}
+    assert {a.role_title for a in acme.applications} == {"Backend Engineer", "Data Engineer"}
     assert first.company is acme and second.company is acme
 
 
@@ -130,7 +131,7 @@ def test_application_for_missing_company_is_rejected(session):
         Application(
             company_id=999,
             role_title="Engineer",
-            role_track=RoleTrack.other,
+            role_track="Other",
             applied_on=date(2026, 10, 1),
         )
     )
@@ -146,7 +147,7 @@ def test_stage_event_for_missing_application_is_rejected(session):
         session.commit()
 
 
-def test_all_stages_and_tracks():
+def test_all_stages():
     assert [s.value for s in Stage] == [
         "interested",
         "applied",
@@ -158,4 +159,3 @@ def test_all_stages_and_tracks():
         "ghosted",
         "withdrawn",
     ]
-    assert [t.value for t in RoleTrack] == ["support", "fde", "other"]

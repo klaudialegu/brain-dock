@@ -73,7 +73,7 @@ def test_a_suggestion_waits_for_approval_and_nothing_is_written(inbox_db, tmp_pa
 def test_accepting_writes_only_inbox_data(inbox_db, tmp_path):
     run_fixtures(tmp_path)
     engine = get_engine()
-    with engine.begin() as connection:  # job search holds data that must stay as it is
+    with engine.begin() as connection:  # Job Explorer holds data that must stay as it is
         connection.exec_driver_sql("INSERT INTO company (name) VALUES ('Example Corp')")
     with Session(engine) as session:
         first = session.exec(select(Approval).order_by(Approval.id)).first()

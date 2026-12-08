@@ -15,7 +15,6 @@ from brain_dock.core.app import create_app
 from brain_dock.core.db import get_engine
 from brain_dock.modules.job_search.models import (
     Application,
-    RoleTrack,
     create_application,
     get_or_create_company,
     mark_applied,
@@ -32,7 +31,7 @@ ORIGIN = {"Origin": BASE_URL}
 
 def apply(session, role="Applied Role", company="Acme Analytics"):
     application = create_application(
-        session, get_or_create_company(session, company), role, RoleTrack.fde, date(2026, 10, 1)
+        session, get_or_create_company(session, company), role, "Platform", date(2026, 10, 1)
     )
     session.commit()
     return application
@@ -40,7 +39,7 @@ def apply(session, role="Applied Role", company="Acme Analytics"):
 
 def save(session, role="Saved Role", company="Acme Analytics", link=None):
     job = save_interested(
-        session, get_or_create_company(session, company), role, RoleTrack.fde, SAVED_ON, link=link
+        session, get_or_create_company(session, company), role, "Platform", SAVED_ON, link=link
     )
     session.commit()
     return job
@@ -80,8 +79,8 @@ def test_save_form_saves_a_job_as_interested(client, session):
     data = {
         "csrf_token": token(form),
         "company": "Globex Systems",
-        "role_title": "Solutions Engineer",
-        "role_track": "fde",
+        "role_title": "Data Engineer",
+        "role_track": "Platform",
         "interested_on": "2026-10-12",
         "link": "",
         "notes": "",
@@ -97,13 +96,30 @@ def test_save_form_saves_a_job_as_interested(client, session):
     assert list_applications(session) == []  # saved, not applied
 
 
+def test_save_a_job_category_is_optional(client, session):
+    form = client.get("/applications/saved/new").text
+    data = {
+        "csrf_token": token(form),
+        "company": "Globex Systems",
+        "role_title": "Data Engineer",
+        "role_track": "",
+        "interested_on": "2026-10-12",
+    }
+
+    response = client.post("/applications/saved", data=data, headers=ORIGIN, follow_redirects=False)
+
+    assert response.status_code == 303
+    assert session.exec(select(Application)).one().role_track is None
+    assert 'name="role_track" required' not in form  # the form doesn't ask for it either
+
+
 def test_save_form_shows_errors_next_to_fields(client, session):
     form = client.get("/applications/saved/new").text
     data = {
         "csrf_token": token(form),
         "company": " ",
-        "role_title": "Solutions Engineer",
-        "role_track": "fde",
+        "role_title": "Data Engineer",
+        "role_track": "Platform",
         "interested_on": "2026-10-12",
         "link": "javascript:alert(1)",
     }
@@ -183,7 +199,7 @@ def test_save_form_prefills_only_safe_values_from_the_link(client):
         "/applications/saved/new",
         params={
             "company": "Example Corp",
-            "role_title": "Senior Forward Deployed Engineer",
+            "role_title": "Senior Platform Engineer",
             "link": "https://jobs.example.com/view/101",
             "notes": "should not prefill",
         },
@@ -194,7 +210,7 @@ def test_save_form_prefills_only_safe_values_from_the_link(client):
     ).text
 
     assert field_value(safe, "company") == "Example Corp"
-    assert field_value(safe, "role_title") == "Senior Forward Deployed Engineer"
+    assert field_value(safe, "role_title") == "Senior Platform Engineer"
     assert field_value(safe, "link") == "https://jobs.example.com/view/101"
     assert "should not prefill" not in safe
     assert field_value(unsafe, "link") == "" and "javascript" not in unsafe  # left empty
@@ -215,7 +231,7 @@ def test_inbox_links_accepted_roles_to_the_save_form(tmp_path):
         inbox = client.get("/inbox").text
         links = re.findall(r'href="(/applications/saved/new\?[^"]+)"', inbox)
         form = client.get(links[0].replace("&amp;", "&")).text
-    with TestClient(create_app([INBOX]), base_url=BASE_URL) as alone:  # job search off
+    with TestClient(create_app([INBOX]), base_url=BASE_URL) as alone:  # Job Explorer off
         without = alone.get("/inbox").text
 
     assert len(links) == 1  # one accepted role, one link
