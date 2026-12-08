@@ -3,7 +3,7 @@
 **Date:** 2026-10-22 (CI added); the independent reviewer joined on 2026-11-01. Recorded 2026-12-07.
 
 ## Context
-Brain Dock's code is written by Claude Code, an AI pair programmer. The owner makes the decisions and owns the reviews and the tests (CLAUDE.md, "Working with me"). An AI can report work as done or tests as passing when they aren't, and a test written by the same author as the code can pass without proving anything. So each step needs a check that doesn't depend on the author's own report.
+Brain Dock's code is written by Claude Code, an AI pair programmer. The owner makes the decisions and owns the reviews and the tests (CLAUDE.md, "Working with me"). An AI agent can report work as done or tests as passing when they aren't, so its reports are treated as claims to verify, not as facts. A test written by the same author as the code can also pass without proving anything. So each step needs a check that doesn't depend on the author's own report.
 
 ## Decision
 Every change passes the same checks before it reaches `main`.
@@ -15,7 +15,9 @@ Every change passes the same checks before it reaches `main`.
 - **The owner merges.** The AI opens branches and PRs; merging, pushing to `main` and anything hard to undo need the owner's OK. After every merge, `main`'s own CI run is checked, because a green PR isn't proof that `main` is green.
 
 ## Options considered
-Rationale not recorded.
+- **Trust the agent's own report:** rejected; see Context.
+- **Line-by-line manual review of every change as the main control:** rejected. It's slow on large diffs, and it checks how the code reads, not how it behaves.
+- **Evidence-based checks (chosen):** a plan with its test IDs first, tests shown to fail when the code is broken, CI on every PR, and an independent second review for larger changes.
 
 ## Consequences
 - Good: every claim in a PR (tests pass, a rule is enforced) can be checked from the plan's test IDs, the CI run and the review.

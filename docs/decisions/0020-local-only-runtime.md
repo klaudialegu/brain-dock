@@ -3,7 +3,7 @@
 **Date:** 2026-10-19 (the local-first choice in [ADR 0001](0001-stack.md); recorded 2026-12-07)
 
 ## Context
-Brain Dock is a single-user app that holds personal data: tasks, notes, saved roles and their stages, email triage results and settings. The project's privacy rules (CLAUDE.md) say privacy comes first, data stays on the user's machine, and anything cloud or deployed uses fake data only. Earlier records apply this rule without stating it as a decision of its own: ADR 0001 picks SQLite as "one local file", ADR 0005 secures an app that listens on 127.0.0.1, and ADR 0008 rejects hosted agents because they would run off this machine.
+Brain Dock is built for one user and holds personal data: today tasks, notes, saved roles and their stages, email triage results and settings; planned modules add email, a calendar and lists. Running locally keeps that data on the user's machine, avoids accounts and a server that would need securing, and keeps the attack surface small. The project's privacy rules (CLAUDE.md) say privacy comes first, data stays on the user's machine, and anything cloud or deployed uses fake data only. Earlier records apply this rule without stating it as a decision of its own: ADR 0001 picks SQLite as "one local file", ADR 0005 secures an app that listens on 127.0.0.1, and ADR 0008 rejects hosted agents because they would run off this machine.
 
 ## Decision
 Brain Dock runs on the user's own computer, and its data stays there.
@@ -16,7 +16,7 @@ Brain Dock runs on the user's own computer, and its data stays there.
 ## Options considered
 - **PostgreSQL:** needs a running server; SQLite is one local file that's easy to back up or delete (ADR 0001).
 - **Hosted agents run by a provider:** they run the loop and tools off this machine (ADR 0008).
-- **A hosted web app with accounts:** rationale not recorded.
+- **A hosted web app with accounts:** rejected. Accounts and a server to secure add risk and maintenance, with no benefit for a single user.
 
 ## Consequences
 - Good: personal data never leaves the machine unless the user turns on a named, opt-in feature, and each of those is listed with what it sends.

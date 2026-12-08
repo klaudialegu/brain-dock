@@ -120,7 +120,8 @@ Nothing else leaves. Pages load nothing from other sites.
 
 ## Planned
 
-- **Lists** and a **calendar view:** new modules. A calendar source is a new outside service, asked about first.
+- **Lists:** a new module for general-purpose lists, such as a shopping list or a packing list. To do stays its own module.
+- **Calendar view:** a new module. A calendar source is a new outside service, asked about first.
 - **Email summaries:** read-only access to real email with a narrow query, with its own ADR (0010) first.
 - **Email actions:** reversible changes only (archive, move to trash, label), each one a proposal the user approves. They need write access to the mailbox, which the current rules don't allow, so they come with their own ADR first ([ADR 0019](decisions/0019-the-agent-proposes-the-user-decides.md)).
 - **The live model client** behind the gateway, with the model judge for the inbox.
