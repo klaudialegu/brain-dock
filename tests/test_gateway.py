@@ -57,7 +57,7 @@ def gateway(engine, client, folder):
     )
 
 
-def request(untrusted="Senior Support Engineer at Acme Analytics", system=SYSTEM, tools=()):
+def request(untrusted="Senior Backend Engineer at Acme Analytics", system=SYSTEM, tools=()):
     return ModelRequest(
         run_id="run-1",
         module="inbox",

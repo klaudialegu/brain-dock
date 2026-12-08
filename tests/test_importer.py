@@ -23,8 +23,8 @@ from .conftest import SECRET
 def entry(**overrides):
     base = {
         "company": "Acme Analytics",
-        "role_title": "Solutions Engineer",
-        "role_track": "fde",
+        "role_title": "Data Engineer",
+        "role_track": "Platform",
         "applied_on": "2026-10-01",
     }
     return base | overrides
@@ -90,7 +90,10 @@ def test_invalid_json_reports_position_not_content(tmp_path):
 @pytest.mark.parametrize(
     ("bad_entry", "expected"),
     [
-        (entry(role_track=SECRET), "entry 2, role_track: Input should be"),
+        (
+            entry(role_track=f"{SECRET}-" + "x" * 40),
+            "entry 2, role_track: String should have at most 40 characters",
+        ),
         (entry(applied_on=SECRET), "entry 2, applied_on: Input should be a valid date"),
         (
             entry(events=[{"stage": SECRET, "happened_on": "2026-10-05"}]),
@@ -140,7 +143,7 @@ def test_event_before_applied_on_is_rejected(tmp_path):
 
 
 def test_every_problem_is_reported_at_once(tmp_path):
-    path = write_file(tmp_path, [entry(role_track="x"), entry(applied_on="x")])
+    path = write_file(tmp_path, [entry(role_track="x" * 41), entry(applied_on="x")])
 
     with pytest.raises(ImportFileError) as caught:
         load_applications(path)
@@ -151,12 +154,26 @@ def test_every_problem_is_reported_at_once(tmp_path):
 # --- Rebuilding the database ------------------------------------------------
 
 
+def test_old_backups_with_fixed_tracks_still_import(engine, tmp_path):
+    """Backups from before free-text categories (ADR 0024) hold support, fde or other;
+    they import as the same labels migration 0003 gives stored rows."""
+    old = [entry(role_title=t, role_track=t) for t in ("support", "fde", "other")]
+    no_category = {k: v for k, v in entry(role_title="none").items() if k != "role_track"}
+    path = write_file(tmp_path, [*old, no_category])
+
+    rebuild_db(engine, load_applications(path))
+
+    with Session(engine) as session:
+        stored = dict(session.execute(select(Application.role_title, Application.role_track)).all())
+    assert stored == {"support": "Support", "fde": "FDE", "other": "Other", "none": None}
+
+
 def test_rebuild_creates_rows_and_stages(engine, tmp_path):
     path = write_file(
         tmp_path,
         [
             entry(events=[{"stage": "screen", "happened_on": "2026-10-05"}]),
-            entry(company="Globex Systems", role_title="Support Lead", role_track="support"),
+            entry(company="Globex Systems", role_title="Design Lead", role_track="Data"),
         ],
     )
 
@@ -164,8 +181,8 @@ def test_rebuild_creates_rows_and_stages(engine, tmp_path):
 
     assert (counts.companies, counts.applications, counts.events) == (2, 2, 3)
     assert snapshot(engine)["applications"] == [
-        ("Solutions Engineer", Stage.screen),
-        ("Support Lead", Stage.applied),
+        ("Data Engineer", Stage.screen),
+        ("Design Lead", Stage.applied),
     ]
 
 
@@ -174,7 +191,7 @@ def test_companies_match_case_insensitively_after_trimming(engine, tmp_path):
         tmp_path,
         [
             entry(company="Acme Analytics"),
-            entry(company="  acme analytics ", role_title="Support Engineer"),
+            entry(company="  acme analytics ", role_title="Backend Engineer"),
         ],
     )
 
@@ -189,7 +206,7 @@ def test_stored_company_name_is_trimmed_even_when_first(engine, tmp_path):
         tmp_path,
         [
             entry(company="  Acme Analytics \t"),
-            entry(company="ACME ANALYTICS", role_title="Support Engineer"),
+            entry(company="ACME ANALYTICS", role_title="Backend Engineer"),
         ],
     )
 
@@ -328,7 +345,8 @@ def test_invalid_file_imports_nothing_and_hides_values(paths, capsys):
     engine = get_engine(f"sqlite:///{real_db}")
     before = snapshot(engine)
 
-    real_json.write_text(json.dumps({"applications": [entry(role_track=SECRET)]}))
+    too_long = f"{SECRET}-" + "x" * 40  # a category is at most 40 characters
+    real_json.write_text(json.dumps({"applications": [entry(role_track=too_long)]}))
     assert importer.main([]) == 1
 
     err = capsys.readouterr().err

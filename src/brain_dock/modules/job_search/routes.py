@@ -1,4 +1,4 @@
-"""Job search pages: the list with stats and pipeline, add, edit and record a stage, and
+"""Job Explorer pages: the list with stats and pipeline, add, edit and record a stage, and
 saved jobs (save one, mark it applied)."""
 
 from datetime import date

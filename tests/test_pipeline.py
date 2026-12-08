@@ -1,7 +1,6 @@
 from datetime import date
 
 from brain_dock.modules.job_search.models import (
-    RoleTrack,
     Stage,
     create_application,
     get_or_create_company,
@@ -19,7 +18,7 @@ def app_with(session, *stages, role="Role"):
         session,
         get_or_create_company(session, "Acme Analytics"),
         role,
-        RoleTrack.fde,
+        "Platform",
         date(2026, 10, 1),
     )
     for day, stage in enumerate(stages, start=2):

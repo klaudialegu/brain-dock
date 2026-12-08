@@ -12,7 +12,7 @@ MODULE_DIR = Path(__file__).parent
 
 manifest = Manifest(
     name="inbox",
-    description="Job-alert emails, rules first, suggestions that wait for my approval.",
+    description="Role-alert emails, rules first, suggestions that wait for my approval.",
     home="/inbox",
     router=router,
     paths=("/inbox",),

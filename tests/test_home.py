@@ -74,7 +74,7 @@ def test_card_states_calm_empty_attention(client, session):
         session,
         get_or_create_company(session, "Example Co"),
         "Role",
-        "support",
+        "Data",
         date.today() - timedelta(days=9),
         follow_up_on=date.today(),
     )

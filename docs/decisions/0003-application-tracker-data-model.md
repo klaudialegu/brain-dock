@@ -1,5 +1,5 @@
 # 0003. Application tracker data model
-**Status:** Accepted; schema creation and source of truth superseded by 0004
+**Status:** Accepted; schema creation and source of truth superseded by 0004; `role_track` changed by [ADR 0024](0024-free-text-category.md) (optional free text, shown as Category)
 **Date:** 2026-10-19
 
 ## Context

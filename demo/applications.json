@@ -3,7 +3,7 @@
     {
       "company": "Acme Analytics",
       "role_title": "Platform Engineer",
-      "role_track": "other",
+      "role_track": "Platform",
       "applied_on": "2026-09-01",
       "link": "https://example.com/jobs/acme-platform",
       "notes": "Fake demo entry.",
@@ -17,7 +17,7 @@
     {
       "company": "Acme Analytics",
       "role_title": "Data Analyst",
-      "role_track": "other",
+      "role_track": "Data",
       "applied_on": "2026-08-20",
       "events": [
         {"stage": "withdrawn", "happened_on": "2026-09-10", "note": "Focusing on another role"}
@@ -26,7 +26,7 @@
     {
       "company": "Globex Systems",
       "role_title": "Product Designer",
-      "role_track": "other",
+      "role_track": "Design",
       "applied_on": "2026-09-05",
       "events": [
         {"stage": "screen", "happened_on": "2026-09-12"},
@@ -36,7 +36,7 @@
     {
       "company": "Initech",
       "role_title": "Operations Manager",
-      "role_track": "other",
+      "role_track": "Operations",
       "applied_on": "2026-09-10",
       "events": [
         {"stage": "ghosted", "happened_on": "2026-10-10"}
@@ -45,7 +45,7 @@
     {
       "company": "Hooli",
       "role_title": "Product Manager",
-      "role_track": "other",
+      "role_track": "Product",
       "applied_on": "2026-09-22",
       "follow_up_on": "2026-10-27",
       "events": [
@@ -56,7 +56,7 @@
     {
       "company": "Pied Piper",
       "role_title": "Data Engineer",
-      "role_track": "other",
+      "role_track": "Data",
       "applied_on": "2026-10-12",
       "link": "https://example.com/jobs/pied-piper-data",
       "follow_up_on": "2026-10-26"
@@ -64,7 +64,7 @@
     {
       "company": "Initech",
       "role_title": "Site Reliability Engineer",
-      "role_track": "other",
+      "role_track": "Reliability",
       "interested_on": "2026-10-12",
       "link": "https://example.com/jobs/initech-sre",
       "notes": "Fake demo entry: saved, not applied yet.",
@@ -73,7 +73,7 @@
     {
       "company": "Acme Analytics",
       "role_title": "UX Researcher",
-      "role_track": "other",
+      "role_track": "Research",
       "interested_on": "2026-10-14",
       "events": []
     }

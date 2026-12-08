@@ -9,7 +9,6 @@ from sqlmodel import Session, select
 from brain_dock.modules.job_search.models import (
     Application,
     Company,
-    RoleTrack,
     Stage,
     interested_event,
 )
@@ -24,7 +23,7 @@ class ApplicationRow:
     company_id: int
     company: str
     role_title: str
-    role_track: RoleTrack
+    role_track: str | None  # shown as "Category"
     applied_on: date
     current_stage: Stage
     follow_up_on: date | None
@@ -98,7 +97,7 @@ def application_detail(session: Session, application_id: int) -> ApplicationDeta
     values = {
         "company": application.company.name,
         "role_title": application.role_title,
-        "role_track": application.role_track.value,
+        "role_track": application.role_track or "",
         "applied_on": application.applied_on.isoformat(),
         "link": application.link or "",
         "notes": application.notes or "",

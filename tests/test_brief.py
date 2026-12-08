@@ -28,7 +28,7 @@ def add(session, company, *, stage=None, follow_up_on=None, **fields):
         session,
         get_or_create_company(session, company),
         fields.pop("role", "Engineer"),
-        "support",
+        "Data",
         TODAY - timedelta(days=20),
         follow_up_on=follow_up_on,
         **fields,
@@ -60,7 +60,7 @@ def test_job_search_brief_counts_follow_ups_and_active_stages(session):
     add(session, "C", follow_up_on=TODAY - timedelta(days=2), stage="interview")
     add(session, "D", stage="offer")
     add(session, "E", stage="rejected", follow_up_on=TODAY)  # closed: never counted
-    save_interested(session, get_or_create_company(session, "F"), "Role", "fde", TODAY)
+    save_interested(session, get_or_create_company(session, "F"), "Role", "Platform", TODAY)
     session.commit()
 
     assert job_lines(session, TODAY) == [
@@ -96,7 +96,7 @@ def test_brief_never_names_companies_roles_notes_or_links(session):
         session,
         get_or_create_company(session, "Vexmoor"),
         "Plinth Lead",
-        "fde",
+        "Platform",
         TODAY,
         notes="saved-note-qwfp",
         link="https://jobs.example/vex",
@@ -140,11 +140,11 @@ def test_brief_is_capped_and_drops_whole_lines():
 def test_brief_uses_only_enabled_modules(session):
     pending_approval(session)
     job_search = registry.INSTALLED["job_search"]
-    loud = replace(job_search, brief=lambda s, d: ["From job search."])
+    loud = replace(job_search, brief=lambda s, d: ["From Job Explorer."])
 
     text = brief.build_brief(session, TODAY, [loud])
 
-    assert "From job search." in text
+    assert "From Job Explorer." in text
     assert "inbox" not in text  # the inbox isn't enabled, so its waiting role isn't read
     assert "waiting" in brief.build_brief(session, TODAY, registry.installed())
 

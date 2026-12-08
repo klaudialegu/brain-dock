@@ -70,10 +70,10 @@ def seed_inbox(engine):
         role = InboxRole(
             item_key="r" * 64,
             company="Example Corp",
-            title="Senior Forward Deployed Engineer",
+            title="Senior Platform Engineer",
             location="Remote",
             company_key="example corp",
-            title_key="senior forward deployed engineer",
+            title_key="senior platform engineer",
             location_key="remote",
             link_key="https://jobs.example.com/view/1",
             location_kind="remote",

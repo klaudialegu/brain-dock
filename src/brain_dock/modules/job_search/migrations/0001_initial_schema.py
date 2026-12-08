@@ -13,7 +13,7 @@ from alembic import op
 
 revision: str = "0001"
 down_revision: str | None = None
-# Job search's own branch of the migration history (ADR 0007).
+# Job Explorer's own branch of the migration history (ADR 0007).
 branch_labels: str | Sequence[str] | None = ("job_search",)
 depends_on: str | Sequence[str] | None = None
 

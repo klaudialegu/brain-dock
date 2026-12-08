@@ -3,7 +3,6 @@ from datetime import date
 import pytest
 
 from brain_dock.modules.job_search.models import (
-    RoleTrack,
     Stage,
     create_application,
     get_or_create_company,
@@ -18,7 +17,7 @@ OLD = date(2026, 10, 1)  # 30 days before TODAY
 
 def add(session, applied_on=OLD, *stages):
     application = create_application(
-        session, get_or_create_company(session, "Acme Analytics"), "Role", RoleTrack.fde, applied_on
+        session, get_or_create_company(session, "Acme Analytics"), "Role", "Platform", applied_on
     )
     for stage in stages:
         record_stage(session, application, stage, applied_on)

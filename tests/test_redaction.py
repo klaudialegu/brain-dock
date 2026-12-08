@@ -6,8 +6,8 @@ import pytest
 from brain_dock.core.agents.gateway import Redacted, redact
 
 JOB = (
-    "Role: Forward Deployed Engineer at Acme Analytics, remote, posted 2026-10-26, "
-    "salary $120,000 to $140,000, 5+ years. https://jobs.example.com/fde/123"
+    "Role: Platform Engineer at Acme Analytics, remote, posted 2026-10-26, "
+    "salary $120,000 to $140,000, 5+ years. https://jobs.example.com/roles/123"
 )
 
 
@@ -25,9 +25,9 @@ def test_only_redact_makes_redacted_text():
         ("Call +44 20 7946 0958 after 5", "7946 0958", "[phone]"),
         ("Or (555) 010-4477 tomorrow", "010-4477", "Or [phone] tomorrow"),  # no stray "("
         (
-            "Apply https://jobs.example.com/fde/1?token=SECRET-VALUE-42&utm=x now",
+            "Apply https://jobs.example.com/roles/1?token=SECRET-VALUE-42&utm=x now",
             "SECRET-VALUE-42",
-            "https://jobs.example.com/fde/1?[query removed]",
+            "https://jobs.example.com/roles/1?[query removed]",
         ),
         ("Thanks!\n-- \nJane Doe\nTalent Partner", "Talent Partner", "[signature removed]"),
         ("Hi Jane Doe, this one fits", "Jane Doe", "[redacted]"),

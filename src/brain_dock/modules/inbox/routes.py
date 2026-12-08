@@ -133,7 +133,7 @@ def rejection_log(session: Session) -> list[tuple[str, str, int]]:
 
 
 def save_link(role: InboxRole) -> str:
-    """Job search's save-a-job form, prefilled (ADR 0011): a plain URL, not an import, so
+    """Job Explorer's save-a-job form, prefilled (ADR 0011): a plain URL, not an import, so
     the module boundary holds. Option A (a core-brokered handoff) would replace it."""
     fields = {"company": role.company, "role_title": role.title}
     if role.link_key:
@@ -165,7 +165,7 @@ def inbox(request: Request, session: SessionDep) -> HTMLResponse:
     accepted = session.exec(
         select(InboxRole).where(InboxRole.status == "accepted").order_by(InboxRole.id.desc())
     ).all()
-    # Only link to job search while it's enabled; otherwise the link would be a 404.
+    # Only link to Job Explorer while it's enabled; otherwise the link would be a 404.
     can_save = any(m.name == "job_search" for m in request.app.state.modules)
     return render_form(
         request,

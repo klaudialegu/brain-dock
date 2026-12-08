@@ -12,7 +12,6 @@ from brain_dock.main import app
 from brain_dock.modules.job_search.models import (
     Application,
     Company,
-    RoleTrack,
     Stage,
     create_application,
     record_stage,
@@ -28,7 +27,7 @@ def add(session, company_name, role_title, applied_on, **kwargs):
         company = Company(name=company_name)
         session.add(company)
     application = create_application(
-        session, company, role_title, kwargs.pop("track", RoleTrack.fde), applied_on, **kwargs
+        session, company, role_title, kwargs.pop("track", "Platform"), applied_on, **kwargs
     )
     session.commit()
     return application
@@ -83,7 +82,7 @@ def test_newest_first_then_most_recently_added(session):
 
 
 def test_rows_carry_company_and_current_stage(session):
-    app_ = add(session, "Acme Analytics", "Solutions Engineer", date(2026, 10, 1))
+    app_ = add(session, "Acme Analytics", "Data Engineer", date(2026, 10, 1))
     record_stage(session, app_, Stage.screen, date(2026, 10, 5))
     session.commit()
 
@@ -109,17 +108,17 @@ def test_page_lists_applications_with_details(client, session):
     add(
         session,
         "Acme Analytics",
-        "Forward Deployed Engineer",
+        "Platform Engineer",
         date(2026, 10, 1),
         follow_up_on=date(2026, 10, 8),
     )
-    add(session, "Globex Systems", "Support Lead", date(2026, 9, 1), track=RoleTrack.support)
+    add(session, "Globex Systems", "Design Lead", date(2026, 9, 1), track="Data")
 
     html = client.get("/applications").text
 
     assert "2 applications, newest first." in html
     assert html.index("Acme Analytics") < html.index("Globex Systems")
-    for text in ["Forward Deployed Engineer", "FDE", "Support", "2026-10-01", "2026-10-08"]:
+    for text in ["Platform Engineer", "Platform", "Data", "2026-10-01", "2026-10-08"]:
         assert text in html
     assert '<span class="stage stage-applied">Applied</span>' in html
 
@@ -144,7 +143,7 @@ def test_javascript_url_never_reaches_an_href(client, session):
         Application(
             company=company,
             role_title="Sneaky Role",
-            role_track=RoleTrack.other,
+            role_track="Other",
             applied_on=date(2026, 10, 1),
             link="javascript:alert(1)",
         )
@@ -181,8 +180,8 @@ def test_nav_on_every_page_marks_the_current_one(client, path, current):
 # --- Job Explorer: the `job_search` module's display name (ADR 0012, 0023) ---
 
 
-def test_applications_page_is_career_radar(client, session):
-    add(session, "Acme", "Support Engineer", date(2026, 10, 1))
+def test_applications_page_is_job_explorer(client, session):
+    add(session, "Acme", "Backend Engineer", date(2026, 10, 1))
 
     html = client.get("/applications").text
 
@@ -211,8 +210,8 @@ def test_applications_heading_shown_when_empty(client):
         "/companies/{company_id}",
     ],
 )
-def test_module_pages_title_career_radar(client, session, path):
-    application = add(session, "Acme", "Support Engineer", date(2026, 10, 1))
+def test_module_pages_title_job_explorer(client, session, path):
+    application = add(session, "Acme", "Backend Engineer", date(2026, 10, 1))
 
     html = client.get(path.format(id=application.id, company_id=application.company_id)).text
 

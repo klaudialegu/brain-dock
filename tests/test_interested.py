@@ -15,7 +15,6 @@ from brain_dock.modules.job_search.models import (
     Application,
     DateOrderError,
     NotAppliedError,
-    RoleTrack,
     Stage,
     add_stage,
     create_application,
@@ -41,7 +40,7 @@ OLD = date(2026, 10, 1)  # old enough for the rates (30 days before TODAY)
 
 def apply(session, role="Applied Role", applied=OLD, *stages):
     application = create_application(
-        session, get_or_create_company(session, "Acme Analytics"), role, RoleTrack.fde, applied
+        session, get_or_create_company(session, "Acme Analytics"), role, "Platform", applied
     )
     for day, stage in enumerate(stages, start=2):
         record_stage(session, application, stage, applied.replace(day=day))
@@ -51,7 +50,7 @@ def apply(session, role="Applied Role", applied=OLD, *stages):
 
 def save(session, role="Saved Role", on=OLD, company="Acme Analytics"):
     application = save_interested(
-        session, get_or_create_company(session, company), role, RoleTrack.fde, on
+        session, get_or_create_company(session, company), role, "Platform", on
     )
     session.commit()
     return application
@@ -179,7 +178,7 @@ def test_saved_job_has_no_edit_page_or_forms(client, session):
         "csrf_token": token,
         "company": "Acme Analytics",
         "role_title": "Saved Role",
-        "role_track": "fde",
+        "role_track": "Platform",
         "applied_on": "2026-10-09",
     }
     stage_form = {"csrf_token": token, "stage": "screen", "happened_on": "2026-10-09"}
@@ -201,14 +200,14 @@ SAVED_ENTRIES = [
     {
         "company": "Acme Analytics",
         "role_title": "Only saved",
-        "role_track": "fde",
+        "role_track": "Platform",
         "interested_on": "2026-09-01",
         "events": [],
     },
     {
         "company": "Acme Analytics",
         "role_title": "Saved, then applied",
-        "role_track": "support",
+        "role_track": "Data",
         "interested_on": "2026-09-02",
         "applied_on": "2026-09-02",
         "events": [{"stage": "screen", "happened_on": "2026-09-05"}],
@@ -216,7 +215,7 @@ SAVED_ENTRIES = [
     {
         "company": "Globex Systems",
         "role_title": "Saved, applied, nothing since",
-        "role_track": "other",
+        "role_track": "Other",
         "interested_on": "2026-09-03",
         "applied_on": "2026-09-04",
         "events": [],
@@ -270,7 +269,7 @@ def test_backups_keep_saved_jobs(tmp_path):
 )
 def test_import_rules_for_saved_jobs(tmp_path, entry, problem):
     source = tmp_path / "bad.json"
-    base = {"company": "Acme Analytics", "role_title": "Role", "role_track": "fde"}
+    base = {"company": "Acme Analytics", "role_title": "Role", "role_track": "Platform"}
     source.write_text(json.dumps({"applications": [base | entry]}))
 
     with pytest.raises(ImportFileError) as raised:

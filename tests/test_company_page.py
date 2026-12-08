@@ -5,7 +5,6 @@ from sqlalchemy import event
 
 from brain_dock.core.security import CONTENT_SECURITY_POLICY
 from brain_dock.modules.job_search.models import (
-    RoleTrack,
     Stage,
     create_application,
     get_or_create_company,
@@ -16,9 +15,9 @@ from brain_dock.modules.job_search.queries import company_detail
 from .conftest import SECRET
 
 
-def add(session, company="Acme Analytics", role="Solutions Engineer", applied=date(2026, 10, 1)):
+def add(session, company="Acme Analytics", role="Data Engineer", applied=date(2026, 10, 1)):
     application = create_application(
-        session, get_or_create_company(session, company), role, RoleTrack.fde, applied
+        session, get_or_create_company(session, company), role, "Platform", applied
     )
     session.commit()
     return application
@@ -44,8 +43,8 @@ def count_queries(session, run):
 
 
 def test_company_detail_lists_its_applications_newest_first(session):
-    older = add(session, role="Support Engineer", applied=date(2026, 9, 1))
-    newer = add(session, role="Solutions Engineer", applied=date(2026, 10, 1))
+    older = add(session, role="Backend Engineer", applied=date(2026, 9, 1))
+    newer = add(session, role="Data Engineer", applied=date(2026, 10, 1))
     add(session, company="Other Co")
 
     detail = company_detail(session, older.company_id)
@@ -101,7 +100,7 @@ def test_company_detail_loads_events_eagerly(session):
 
 def test_company_page_shows_applications_and_timeline(client, session):
     add(session, company="Other Co", role="Other Role")  # first, so the page isn't company 1
-    application = add(session, role="Solutions Engineer")
+    application = add(session, role="Data Engineer")
     record_stage(session, application, Stage.screen, date(2026, 10, 8), note="Recruiter call")
     session.commit()
 
@@ -109,7 +108,7 @@ def test_company_page_shows_applications_and_timeline(client, session):
 
     assert response.status_code == 200
     assert "<h1>Acme Analytics</h1>" in response.text
-    assert "Solutions Engineer" in response.text
+    assert "Data Engineer" in response.text
     assert "2026-10-08" in response.text and "Recruiter call" in response.text
     assert f'href="/applications/{application.id}/edit"' in response.text
     assert "Other Role" not in response.text  # only this company's applications
