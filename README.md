@@ -112,7 +112,7 @@ Nothing else is sent. No event notes, locations, feed addresses, exact coordinat
 ## More
 
 - [Using it with your own data, backups, stats](docs/usage.md)
-- [Architecture](docs/ARCHITECTURE.md): modules, data flow, trust boundaries and approvals in one diagram
+- [Architecture](docs/ARCHITECTURE.md): modules, data flow, trust boundaries and approvals in three diagrams
 - [Design decisions](docs/decisions/README.md)
 - [Threat model](THREAT_MODEL.md): what's sensitive, what agents may never do, and what enforces each rule
 - Development: `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`, `scripts/check_quickstart.sh`

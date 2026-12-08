@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="688" viewBox="0 0 864 688" role="img" aria-labelledby="approvals-title approvals-desc">
+<title id="approvals-title">Approval flow</title>
+<desc id="approvals-desc">An agent run may call read and draft tools within its pass; send and delete tools are refused. A write tool call becomes a pending approval that nothing runs automatically. The user approves or rejects it on the inbox page: an approved change runs once with exactly the proposed input, a rejected one never runs, and both are recorded in the audit log. Planned: proposals expire after 24 hours, and email actions arrive in the same queue.</desc>
+<rect width="864" height="688" fill="#1D1B18"/>
+<g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<path d="M432 96 L432 234" fill="none" stroke="#ABA59B" stroke-width="1"/>
+<path d="M428 234 L436 234 L432 240 Z" fill="#ABA59B"/>
+<text x="440" y="172" font-size="11" fill="#ABA59B">Write call</text>
+<path d="M392 96 L392 116 L160 116 L160 130" fill="none" stroke="#ABA59B" stroke-width="1"/>
+<path d="M156 130 L164 130 L160 136 Z" fill="#ABA59B"/>
+<path d="M472 96 L472 116 L704 116 L704 130" fill="none" stroke="#ABA59B" stroke-width="1"/>
+<path d="M700 130 L708 130 L704 136 Z" fill="#ABA59B"/>
+<path d="M280 272 L306 272" fill="none" stroke="#ABA59B" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M306 268 L306 276 L312 272 Z" fill="#ABA59B"/>
+<path d="M432 304 L432 338" fill="none" stroke="#ABA59B" stroke-width="1"/>
+<path d="M428 338 L436 338 L432 344 Z" fill="#ABA59B"/>
+<path d="M552 272 L704 272 L704 338" fill="none" stroke="#ABA59B" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M700 338 L708 338 L704 344 Z" fill="#ABA59B"/>
+<path d="M392 408 L392 428 L160 428 L160 442" fill="none" stroke="#ABA59B" stroke-width="1"/>
+<path d="M156 442 L164 442 L160 448 Z" fill="#ABA59B"/>
+<text x="276" y="422" font-size="11" text-anchor="middle" fill="#ABA59B">Approve</text>
+<path d="M472 408 L472 428 L704 428 L704 442" fill="none" stroke="#ABA59B" stroke-width="1"/>
+<path d="M700 442 L708 442 L704 448 Z" fill="#ABA59B"/>
+<text x="588" y="422" font-size="11" text-anchor="middle" fill="#ABA59B">Reject</text>
+<path d="M280 480 L392 480 L392 546" fill="none" stroke="#ABA59B" stroke-width="1"/>
+<path d="M388 546 L396 546 L392 552 Z" fill="#ABA59B"/>
+<path d="M584 480 L472 480 L472 546" fill="none" stroke="#ABA59B" stroke-width="1"/>
+<path d="M468 546 L476 546 L472 552 Z" fill="#ABA59B"/>
+<rect x="312" y="32" width="240" height="64" rx="10" fill="#312F2B" stroke="#ABA59B" stroke-width="1"/>
+<text x="326" y="60" font-size="13" font-weight="600" fill="#F8F5EF">Agent run</text>
+<text x="326" y="76" font-size="11.5" fill="#ABA59B">Tools from its pass only</text>
+<rect x="40" y="136" width="240" height="64" rx="10" fill="#312F2B" stroke="#ABA59B" stroke-width="1"/>
+<text x="54" y="164" font-size="13" font-weight="600" fill="#F8F5EF">Send or delete</text>
+<text x="54" y="180" font-size="11.5" fill="#ABA59B">Refused, never runs</text>
+<rect x="584" y="136" width="240" height="64" rx="10" fill="#312F2B" stroke="#74C392" stroke-width="1"/>
+<text x="598" y="164" font-size="13" font-weight="600" fill="#F8F5EF">Read and draft tools</text>
+<text x="598" y="180" font-size="11.5" fill="#ABA59B">Run inside the pass</text>
+<rect x="40" y="240" width="240" height="64" rx="10" fill="#312F2B" stroke="#ABA59B" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="54" y="268" font-size="13" font-weight="600" fill="#F8F5EF">Email actions</text>
+<text x="54" y="284" font-size="11.5" fill="#ABA59B">Planned: archive, label</text>
+<rect x="312" y="240" width="240" height="64" rx="10" fill="#312F2B" stroke="#ABA59B" stroke-width="1"/>
+<text x="326" y="268" font-size="13" font-weight="600" fill="#F8F5EF">Pending approval</text>
+<text x="326" y="284" font-size="11.5" fill="#ABA59B">Nothing runs it on its own</text>
+<rect x="312" y="344" width="240" height="64" rx="10" fill="#312F2B" stroke="#B4A7EC" stroke-width="1"/>
+<text x="326" y="372" font-size="13" font-weight="600" fill="#F8F5EF">User decides</text>
+<text x="326" y="388" font-size="11.5" fill="#ABA59B">Inbox page, one item</text>
+<rect x="584" y="344" width="240" height="64" rx="10" fill="#312F2B" stroke="#ABA59B" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="598" y="372" font-size="13" font-weight="600" fill="#F8F5EF">Expires after 24 h</text>
+<text x="598" y="388" font-size="11.5" fill="#ABA59B">Planned</text>
+<rect x="40" y="448" width="240" height="64" rx="10" fill="#312F2B" stroke="#74C392" stroke-width="1"/>
+<text x="54" y="476" font-size="13" font-weight="600" fill="#F8F5EF">Runs once</text>
+<text x="54" y="492" font-size="11.5" fill="#ABA59B">Exactly the proposed input</text>
+<rect x="584" y="448" width="240" height="64" rx="10" fill="#312F2B" stroke="#ABA59B" stroke-width="1"/>
+<text x="598" y="476" font-size="13" font-weight="600" fill="#F8F5EF">Rejected</text>
+<text x="598" y="492" font-size="11.5" fill="#ABA59B">Never runs</text>
+<rect x="312" y="552" width="240" height="64" rx="10" fill="#312F2B" stroke="#ABA59B" stroke-width="1"/>
+<text x="326" y="580" font-size="13" font-weight="600" fill="#F8F5EF">Audit log</text>
+<text x="326" y="596" font-size="11.5" fill="#ABA59B">Hash chain, no content</text>
+<rect x="24" y="647" width="22" height="12" rx="3" fill="#312F2B" stroke="#74C392" stroke-width="1"/>
+<text x="54" y="657" font-size="11" fill="#ABA59B">Runs</text>
+<rect x="110" y="647" width="22" height="12" rx="3" fill="#312F2B" stroke="#B4A7EC" stroke-width="1"/>
+<text x="140" y="657" font-size="11" fill="#ABA59B">The user&#x27;s decision</text>
+<rect x="286" y="647" width="22" height="12" rx="3" fill="#312F2B" stroke="#ABA59B" stroke-width="1"/>
+<text x="316" y="657" font-size="11" fill="#ABA59B">Waits, stops or records</text>
+<rect x="486" y="647" width="22" height="12" rx="3" fill="none" stroke="#ABA59B" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="516" y="657" font-size="11" fill="#ABA59B">Planned</text>
+</g>
+</svg>

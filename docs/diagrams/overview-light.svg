@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="752" viewBox="0 0 864 752" role="img" aria-labelledby="overview-title overview-desc">
+<title id="overview-title">System overview</title>
+<desc id="overview-desc">Brain Dock on one computer: the browser talks to the core on 127.0.0.1, the core serves the modules (Job Explorer, Inbox, To do, Scratchpad), and modules use the SQLite database and the agent harness. The opt-in morning brief command reads the database and is the only part that reaches outside services. Planned: more modules, and a model API behind the agent harness.</desc>
+<rect width="864" height="752" fill="#F8F5EF"/>
+<g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="16" y="16" width="832" height="504" rx="16" fill="#F0ECE4"/>
+<text x="32" y="38" font-size="11" fill="#6B6862">This computer</text>
+<rect x="16" y="536" width="832" height="144" rx="16" fill="#F0ECE4"/>
+<text x="32" y="558" font-size="11" fill="#6B6862">Outside</text>
+<path d="M432 136 L432 170" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M428 170 L436 170 L432 176 Z" fill="#6B6862"/>
+<path d="M432 256 L432 290" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M428 290 L436 290 L432 296 Z" fill="#6B6862"/>
+<path d="M552 216 L704 216 L704 290" fill="none" stroke="#6B6862" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M700 290 L708 290 L704 296 Z" fill="#6B6862"/>
+<path d="M432 376 L432 410" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M428 410 L436 410 L432 416 Z" fill="#6B6862"/>
+<path d="M480 376 L480 396 L704 396 L704 410" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M700 410 L708 410 L704 416 Z" fill="#6B6862"/>
+<path d="M280 456 L306 456" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M306 452 L306 460 L312 456 Z" fill="#6B6862"/>
+<path d="M160 496 L160 570" fill="none" stroke="#8C7BD0" stroke-width="1"/>
+<path d="M156 570 L164 570 L160 576 Z" fill="#8C7BD0"/>
+<path d="M704 496 L704 570" fill="none" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M700 570 L708 570 L704 576 Z" fill="#8C7BD0"/>
+<rect x="312" y="56" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
+<text x="326" y="92" font-size="13" font-weight="600" fill="#1D1B18">Browser</text>
+<text x="326" y="108" font-size="11.5" fill="#6B6862">127.0.0.1 only</text>
+<rect x="312" y="176" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
+<text x="326" y="212" font-size="13" font-weight="600" fill="#1D1B18">Core</text>
+<text x="326" y="228" font-size="11.5" fill="#6B6862">Security, shell, storage</text>
+<rect x="312" y="296" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
+<text x="326" y="324" font-size="13" font-weight="600" fill="#1D1B18">Modules</text>
+<text x="326" y="340" font-size="11.5" fill="#6B6862">Job Explorer, Inbox,</text>
+<text x="326" y="356" font-size="11.5" fill="#6B6862">To do, Scratchpad</text>
+<rect x="584" y="296" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="598" y="324" font-size="13" font-weight="600" fill="#1D1B18">Planned modules</text>
+<text x="598" y="340" font-size="11.5" fill="#6B6862">Lists, Calendar view,</text>
+<text x="598" y="356" font-size="11.5" fill="#6B6862">Email summaries</text>
+<rect x="40" y="416" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
+<text x="54" y="452" font-size="13" font-weight="600" fill="#1D1B18">Morning brief command</text>
+<text x="54" y="468" font-size="11.5" fill="#6B6862">Opt-in, its own process</text>
+<rect x="312" y="416" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
+<text x="326" y="452" font-size="13" font-weight="600" fill="#1D1B18">SQLite database</text>
+<text x="326" y="468" font-size="11.5" fill="#6B6862">The source of truth</text>
+<rect x="584" y="416" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
+<text x="598" y="452" font-size="13" font-weight="600" fill="#1D1B18">Agent harness</text>
+<text x="598" y="468" font-size="11.5" fill="#6B6862">Passes, guard, approvals</text>
+<rect x="40" y="576" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1"/>
+<text x="54" y="604" font-size="13" font-weight="600" fill="#1D1B18">Outside services</text>
+<text x="54" y="620" font-size="11.5" fill="#6B6862">ElevenLabs, Open-Meteo,</text>
+<text x="54" y="636" font-size="11.5" fill="#6B6862">Runna feed</text>
+<rect x="584" y="576" width="240" height="80" rx="10" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="598" y="612" font-size="13" font-weight="600" fill="#1D1B18">Model API</text>
+<text x="598" y="628" font-size="11.5" fill="#6B6862">Planned</text>
+<rect x="24" y="711" width="22" height="12" rx="3" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
+<text x="54" y="721" font-size="11" fill="#6B6862">On this computer</text>
+<rect x="182" y="711" width="22" height="12" rx="3" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1"/>
+<text x="212" y="721" font-size="11" fill="#6B6862">Outside this computer</text>
+<rect x="370" y="711" width="22" height="12" rx="3" fill="none" stroke="#6B6862" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="400" y="721" font-size="11" fill="#6B6862">Planned</text>
+</g>
+</svg>
