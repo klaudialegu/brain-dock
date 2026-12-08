@@ -1,7 +1,7 @@
 # Agent harness: design
 The details behind [ADR 0008](../decisions/0008-agent-harness.md). The ADR records the decision; this file records how it's built, and changes as the PRs land.
 
-**First agent:** inbox triage. It reads synthetic job-alert emails and suggests matching roles (Forward Deployed Engineer, senior support engineering).
+**First agent:** inbox triage. It reads synthetic job-alert emails and suggests matching roles.
 **Second agent (later):** a read-only daily brief of real Gmail, in its own phase and ADR.
 
 ## 1. LLM gateway (core)
