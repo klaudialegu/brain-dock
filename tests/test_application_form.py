@@ -88,6 +88,8 @@ def test_category_is_optional_trimmed_and_blank_shows_a_dash(client, session):
         if f" {title} at " in row
     }
     assert "Platform" in cells["Typed"] and "—" in cells["Blank"] and "—" in cells["Missing"]
+    form = client.get("/applications/new").text  # the browser stops at 40 characters too
+    assert re.search(r'name="role_track" maxlength="40"', form)
 
 
 def test_company_is_matched_ignoring_case_and_spaces(client, session):

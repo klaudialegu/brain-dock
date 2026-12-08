@@ -78,7 +78,7 @@ def test_link_drops_tracking_params(param):
 
 @pytest.mark.parametrize(
     "param",
-    ["gh_jid=303", "jobId=42", "currentJobId=7", "team=support"],
+    ["gh_jid=303", "jobId=42", "currentJobId=7", "team=platform"],
     ids=["gh_jid", "jobId", "currentJobId", "unknown_param"],
 )
 def test_link_keeps_identifying_and_unknown_params(param):

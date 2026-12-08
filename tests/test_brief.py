@@ -28,7 +28,7 @@ def add(session, company, *, stage=None, follow_up_on=None, **fields):
         session,
         get_or_create_company(session, company),
         fields.pop("role", "Engineer"),
-        "support",
+        "Data",
         TODAY - timedelta(days=20),
         follow_up_on=follow_up_on,
         **fields,
@@ -60,7 +60,7 @@ def test_job_search_brief_counts_follow_ups_and_active_stages(session):
     add(session, "C", follow_up_on=TODAY - timedelta(days=2), stage="interview")
     add(session, "D", stage="offer")
     add(session, "E", stage="rejected", follow_up_on=TODAY)  # closed: never counted
-    save_interested(session, get_or_create_company(session, "F"), "Role", "fde", TODAY)
+    save_interested(session, get_or_create_company(session, "F"), "Role", "Platform", TODAY)
     session.commit()
 
     assert job_lines(session, TODAY) == [
@@ -96,7 +96,7 @@ def test_brief_never_names_companies_roles_notes_or_links(session):
         session,
         get_or_create_company(session, "Vexmoor"),
         "Plinth Lead",
-        "fde",
+        "Platform",
         TODAY,
         notes="saved-note-qwfp",
         link="https://jobs.example/vex",

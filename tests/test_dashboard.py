@@ -74,7 +74,7 @@ def test_empty_chart_data():
 def test_page_shows_stats_and_chart(client, session):
     add(session, "Acme Analytics", "Engineer", OLD, Stage.screen, Stage.interview)
     add(session, "Globex Systems", "Lead", OLD, Stage.ghosted)
-    add(session, "Initech", "Support", date.today())
+    add(session, "Initech", "Designer", date.today())
 
     html = client.get("/applications").text
 

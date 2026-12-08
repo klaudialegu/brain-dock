@@ -111,6 +111,7 @@ def test_save_a_job_category_is_optional(client, session):
     assert response.status_code == 303
     assert session.exec(select(Application)).one().role_track is None
     assert 'name="role_track" required' not in form  # the form doesn't ask for it either
+    assert 'name="role_track" maxlength="40"' in form  # and stops at 40 characters
 
 
 def test_save_form_shows_errors_next_to_fields(client, session):
