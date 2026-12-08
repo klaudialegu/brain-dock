@@ -4,9 +4,9 @@
 
 **A modular personal daily-efficiency assistant: a small local-first core plus modules you can turn on and off. Built to production standards: tested, secured, and shipped in small reviewed slices.**
 
-![Brain Dock's Career Radar module with demo data: saved jobs, stats, a pipeline chart from applied to offer, and the applications table](docs/screenshot.png)
+![Job Explorer with demo data: saved roles, three stats, a pipeline chart of stages, and the applications table](docs/screenshot.png)
 
-*Career Radar, with demo data only (fake companies).*
+*Job Explorer, with demo data only (fake companies).*
 
 ## Demo
 
@@ -30,15 +30,15 @@ Home shows one card per module on a calm grid: a washi-tape label in the module'
 
 ## Modules
 
-**Career Radar** (the first module; code name `job_search`): keeping an eye on the job market, skills in demand, and interesting roles.
+**Job Explorer** (the first module; code name `job_search`): saved roles and applications, their stages, a pipeline chart and stats.
 - **Applications**: add, edit and record stages, with each application's history.
 - **Saved jobs**: save a job you're considering, then mark it applied; saved jobs stay out of the stats until then.
 - **Pipeline**: a Sankey chart of how applications moved through stages.
 - **Stats**: response rate, interview rate, days since the last application.
-- **Market trends and skills in demand** *(planned)*: what job alerts say about roles and skills over time.
+- **Trends** *(planned)*: the roles and skills that come up most in the inbox, over time.
 
 **Inbox**
-- **Triage**: job-alert emails are checked by plain-Python rules first; each suggestion waits for my approve or reject, and every skip keeps its reason. An accepted role links to a prefilled "Save a job" form in Career Radar; the inbox itself writes nothing there ([ADR 0011](docs/decisions/0011-inbox-writes-stay-in-the-inbox.md)).
+- **Triage**: job-alert emails are checked by plain-Python rules first; each suggestion waits for my approve or reject, and every skip keeps its reason. An accepted role links to a prefilled "Save a job" form in Job Explorer; the inbox itself writes nothing there ([ADR 0011](docs/decisions/0011-inbox-writes-stay-in-the-inbox.md)).
 
 **To do**
 - **Tasks**: Today and Can wait, each with an optional due date, an estimate, and ordered steps with their own minutes. Overdue tasks surface in Today; a task can move between the two.
@@ -57,7 +57,7 @@ Home shows one card per module on a calm grid: a washi-tape label in the module'
 
 **Every module gets, from the core**
 - **A card on Home, a place in the rail, and Settings**: it declares its cards in its manifest; the shell draws them all the same way.
-- **Backups**: one command writes a complete, validated JSON backup of Career Radar. To-dos aren't in it yet: backups for every module are planned.
+- **Backups**: one command writes a complete, validated JSON backup of Job Explorer. To-dos aren't in it yet: backups for every module are planned.
 - **Local only**: no accounts, no cloud; pages load nothing from other sites. The one exception is the optional morning brief, off unless you turn it on.
 - **On or off**: `BRAIN_DOCK_MODULES` turns a module off without touching its data ([usage](docs/usage.md#modules)).
 
@@ -77,9 +77,9 @@ How the parts fit together, and what stays on this computer: [Architecture](docs
 - **Supply chain**: vendored, checksummed chart library; SHA-pinned actions; Dependabot.
 - **How it's built**: Claude Code works from written rules ([CLAUDE.md](CLAUDE.md)), reusable skills and an independent reviewer agent. Every slice has a plan with its exact test list ([docs/design/](docs/design/)), and the merged PRs show the process step by step.
 
-## Why I built it
+## About
 
-I'm a support engineer growing my agentic development skills by building something I use every day. Brain Dock is where I practice working with an AI pair programmer the way I'd want to ship for a customer: written rules, small slices, tests that are broken on purpose to prove they work, recorded decisions, and an independent review before anything risky. Career Radar is the first module.
+Brain Dock is built with an AI pair programmer under written rules: small slices, tests broken on purpose to prove they work, recorded decisions, and an independent review before anything risky ([ADR 0022](docs/decisions/0022-how-ai-written-code-is-checked.md)). Job Explorer is the first module.
 
 ## Morning brief (optional)
 

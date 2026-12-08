@@ -98,7 +98,7 @@ def test_rail_lists_modules_in_order_with_settings_last(client):
     rail = re.search(r'<nav class="rail" aria-label="Main">(.*?)</nav>', html, re.S).group(1)
 
     labels = re.findall(r'aria-label="([^"]+)"', rail)
-    assert labels == ["Home", "To do", "Brief", "Career Radar", "Inbox", "Scratchpad", "Settings"]
+    assert labels == ["Home", "To do", "Brief", "Job Explorer", "Inbox", "Scratchpad", "Settings"]
     assert re.search(r'aria-label="To do"[^>]*aria-current="page"', rail)  # this page
     assert rail.count('class="rail-dot"') == 5  # an ink dot per module, not Home or Settings
 

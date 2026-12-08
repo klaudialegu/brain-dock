@@ -1,4 +1,4 @@
-"""Career Radar's card on Home (ADR 0016): the latest open applications."""
+"""Job Explorer's card on Home (ADR 0016): the latest open applications."""
 
 from brain_dock.core.modules import Card, CardContext, CardView
 from brain_dock.modules.job_search.queries import list_applications
@@ -30,7 +30,7 @@ def follow_up_due(ctx: CardContext) -> bool:
 
 CARD = Card(
     id="job_search",
-    label="Career Radar",
+    label="Job Explorer",
     color="sage",
     render=render,
     sizes=("M", "L", "W"),

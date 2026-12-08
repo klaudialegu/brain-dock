@@ -12,7 +12,7 @@ flowchart TB
 
     subgraph mac["This computer"]
         core["Core<br/>security, shell, storage"]
-        mods["Modules<br/>Career Radar, Inbox,<br/>To do, Scratchpad"]
+        mods["Modules<br/>Job Explorer, Inbox,<br/>To do, Scratchpad"]
         planned["Planned modules<br/>Lists, Calendar view,<br/>Email summaries"]
         harness["Agent harness"]
         db[("SQLite database")]
@@ -38,7 +38,7 @@ flowchart TB
 ```
 
 - **Core** (`src/brain_dock/core/`): security (Host allow-list, CSRF and Origin checks, a strict CSP; [ADR 0005](decisions/0005-form-security-on-a-localhost-app.md)), storage and migrations, the shell (rail, Home, Settings, the Brief card; [ADR 0016](decisions/0016-shell-and-module-system.md)), the one-time message bar, and the agent harness. The core never imports a module.
-- **Modules** (`src/brain_dock/modules/`): Career Radar (`job_search`), Inbox, To do and Scratchpad. Each has a manifest, its own routes, tables, migrations and templates. Modules never import each other; `registry.py` is the only place that imports them, and `BRAIN_DOCK_MODULES` turns one off without touching its data. A module that needs another module's page links to it with a plain URL (for example, the inbox links to Career Radar's prefilled "Save a job" form; [ADR 0011](decisions/0011-inbox-writes-stay-in-the-inbox.md)).
+- **Modules** (`src/brain_dock/modules/`): Job Explorer (`job_search`), Inbox, To do and Scratchpad. Each has a manifest, its own routes, tables, migrations and templates. Modules never import each other; `registry.py` is the only place that imports them, and `BRAIN_DOCK_MODULES` turns one off without touching its data. A module that needs another module's page links to it with a plain URL (for example, the inbox links to Job Explorer's prefilled "Save a job" form; [ADR 0011](decisions/0011-inbox-writes-stay-in-the-inbox.md)).
 - **Database:** one SQLite file, `data/brain_dock.db` (gitignored), the source of truth ([ADR 0004](decisions/0004-database-as-source-of-truth.md)). Demos and browser tests use separate databases.
 - **Agent harness** (`src/brain_dock/core/agents/`, [ADR 0008](decisions/0008-agent-harness.md)): capability passes, a network guard, the LLM gateway, budgets, kill switches, pending approvals and a hash-chained audit log. The inbox agent runs today only from its demo command, on synthetic emails, with plain-Python rules. No model is called yet.
 - **Commands:** `brain_dock.brief` prints the text brief and sends nothing. `brain_dock.voice` makes the spoken morning brief (opt-in). `brain_dock.export` writes backups. `brain_dock.modules.inbox.demo` runs the inbox agent on synthetic emails.

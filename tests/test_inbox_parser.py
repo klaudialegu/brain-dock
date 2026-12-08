@@ -30,7 +30,7 @@ def test_parses_a_synthetic_alert_into_roles():
     first = parsed.roles[0]
 
     assert parsed.message_id == "<alert-001@jobs.example.com>" and parsed.synthetic
-    assert first.title == "Senior Forward Deployed Engineer"
+    assert first.title == "Senior Platform Engineer"
     assert first.company == "Example Corp Inc."
     assert first.location == Location("remote", None)
     assert first.seniority == "senior"

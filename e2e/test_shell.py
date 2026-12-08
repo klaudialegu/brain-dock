@@ -60,37 +60,37 @@ def settings_post(page, path: str, form: dict) -> None:
 
 def test_layout_persists_after_reload(page):
     before = card_order(page)
-    assert before.index("Career Radar") > before.index("Brief")
+    assert before.index("Job Explorer") > before.index("Brief")
     try:
         page.goto("/settings")
         # Each click posts a form and loads a new page: wait for that load before the next
         # step, or the next step can act on the old page (a race on slower machines).
         with page.expect_navigation():
-            settings_row(page, "Career Radar").get_by_role(
+            settings_row(page, "Job Explorer").get_by_role(
                 "button", name=re.compile("Move .* up")
             ).click()
-        settings_row(page, "Career Radar").get_by_label(re.compile("Width of")).select_option("M")
+        settings_row(page, "Job Explorer").get_by_label(re.compile("Width of")).select_option("M")
         with page.expect_navigation():
-            settings_row(page, "Career Radar").get_by_role(
+            settings_row(page, "Job Explorer").get_by_role(
                 "button", name=re.compile("Set width")
             ).click()
 
         page.reload()
         after = card_order(page)
-        assert after.index("Career Radar") == before.index("Career Radar") - 1
+        assert after.index("Job Explorer") == before.index("Job Explorer") - 1
         page.goto("/")
-        expect(page.locator("section.card.size-M", has_text="Career Radar")).to_be_visible()
+        expect(page.locator("section.card.size-M", has_text="Job Explorer")).to_be_visible()
         rail = page.get_by_role("navigation", name="Main").get_by_role("link")
         labels = [rail.nth(i).get_attribute("aria-label") for i in range(rail.count())]
-        assert labels.index("Career Radar") < labels.index("Brief")  # the rail follows Home
+        assert labels.index("Job Explorer") < labels.index("Brief")  # the rail follows Home
     finally:
         # Put it back whatever happened above: the e2e server is shared, so a half-changed
         # layout would break every later Home test. Direct posts, each checked to save.
-        if card_order(page).index("Career Radar") < before.index("Career Radar"):
+        if card_order(page).index("Job Explorer") < before.index("Job Explorer"):
             settings_post(page, "/settings/cards/job_search/move", {"direction": "down"})
         settings_post(page, "/settings/cards/job_search/size", {"size": "L"})
     assert card_order(page) == before
-    expect(page.locator("section.card.size-L", has_text="Career Radar")).to_be_visible()
+    expect(page.locator("section.card.size-L", has_text="Job Explorer")).to_be_visible()
 
 
 def test_every_button_is_a_pill_on_every_page(page):
@@ -153,7 +153,7 @@ def test_cards_keep_the_settings_order_at_every_width(page):
     assert [n for n, _ in card_positions(page)] == [
         "To do",
         "Brief",
-        "Career Radar",
+        "Job Explorer",
         "Inbox",
         "Scratchpad",
     ]

@@ -70,7 +70,7 @@ def test_triage_page_lists_pending_suggestions(client):
 
     assert len(pending_ids(page)) == 2
     # Display names come from the first email that named the role (here, the digest).
-    assert "Sr. Forward Deployed Engineer" in page and "Illustrative Inc" in page
+    assert "Sr. Platform Engineer" in page and "Illustrative Inc" in page
     assert "USD 140,000–190,000 / year" in page and "up to 175,000" in page
     assert "2 emails" in page  # the duplicated role was seen in two alerts
     assert 'href="https://jobs.example.com/view/101"' in page  # tracking already stripped

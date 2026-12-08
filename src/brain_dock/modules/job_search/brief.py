@@ -1,4 +1,4 @@
-"""Career Radar's lines for the daily brief (ADR 0013): counts and dates only. No company,
+"""Job Explorer's lines for the daily brief (ADR 0013): counts and dates only. No company,
 role, note, link or person ever goes in, because the brief can be read aloud by an
 outside service."""
 
