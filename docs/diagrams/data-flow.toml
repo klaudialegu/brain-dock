@@ -1,0 +1,168 @@
+# Data flow and trust boundaries: what leaves this computer, and from where.
+title = "Data flow and trust boundaries"
+desc = "Inside this computer: the browser posts to the web app with a CSRF token, the web app writes the database and starts agent runs. Only the opt-in morning brief command sends data out: a masked script to ElevenLabs, rounded coordinates to Open-Meteo, and a read-only fetch of the Runna feed. Planned: redacted text to a model API and read-only email access, both from the agent harness."
+width = 792
+columns = [144, 264, 376, 648]
+rows = [92, 204, 316, 428, 540]
+row_gap = 40
+box_width = 208
+box_height = 72
+
+[[box]]
+id = "browser"
+label = "Browser"
+sub = ["CSRF token on posts"]
+col = 0
+row = 0
+color = "sage"
+
+[[box]]
+id = "app"
+label = "Web app"
+sub = ["127.0.0.1 only"]
+col = 0
+row = 1
+color = "sage"
+
+[[box]]
+id = "voice"
+label = "Morning brief"
+sub = ["Keys in macOS keychain"]
+col = 2
+row = 1
+color = "sage"
+
+[[box]]
+id = "db"
+label = "Database"
+sub = ["One local SQLite file"]
+col = 2
+row = 2
+color = "sage"
+
+[[box]]
+id = "harness"
+label = "Agent harness"
+sub = ["Network guard on runs"]
+col = 1
+row = 3
+color = "sage"
+
+[[box]]
+id = "eleven"
+label = "ElevenLabs"
+sub = ["Masked script"]
+col = 3
+row = 0
+color = "lavender"
+
+[[box]]
+id = "meteo"
+label = "Open-Meteo"
+sub = ["Rounded coordinates"]
+col = 3
+row = 1
+color = "lavender"
+
+[[box]]
+id = "runna"
+label = "Runna feed"
+sub = ["Read-only fetch"]
+col = 3
+row = 2
+color = "lavender"
+
+[[box]]
+id = "model"
+label = "Model API"
+sub = ["Planned: redacted text"]
+col = 3
+row = 3
+color = "lavender"
+planned = true
+
+[[box]]
+id = "mail"
+label = "Email provider"
+sub = ["Planned: read-only"]
+col = 3
+row = 4
+color = "lavender"
+planned = true
+
+[[frame]]
+label = "This computer"
+boxes = ["browser", "app", "voice", "db", "harness"]
+
+[[frame]]
+label = "Outside"
+boxes = ["eleven", "meteo", "runna", "model", "mail"]
+
+[[arrow]]
+from = "browser"
+to = "app"
+
+[[arrow]]
+from = "app"
+to = "db"
+start_offset = 40
+end_offset = -40
+
+[[arrow]]
+from = "app"
+to = "harness"
+
+[[arrow]]
+from = "voice"
+to = "db"
+
+[[arrow]]
+from = "voice"
+to = "eleven"
+start = "top"
+end = "left"
+color = "lavender"
+
+[[arrow]]
+from = "voice"
+to = "meteo"
+start = "right"
+start_offset = -8
+end = "left"
+end_offset = -8
+color = "lavender"
+
+[[arrow]]
+from = "voice"
+to = "runna"
+start = "right"
+start_offset = 8
+end = "left"
+color = "lavender"
+
+[[arrow]]
+from = "harness"
+to = "model"
+start = "right"
+end = "left"
+color = "lavender"
+planned = true
+
+[[arrow]]
+from = "harness"
+to = "mail"
+end = "left"
+color = "lavender"
+planned = true
+
+[[legend]]
+color = "sage"
+text = "Stays on this computer"
+
+[[legend]]
+color = "lavender"
+text = "Leaves this computer"
+
+[[legend]]
+color = "planned"
+text = "Planned"

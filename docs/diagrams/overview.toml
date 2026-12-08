@@ -1,0 +1,143 @@
+# System overview: what runs where. Rendered by scripts/render_diagrams.py.
+title = "System overview"
+desc = "Brain Dock on one computer: the browser talks to the core on 127.0.0.1, the core serves the modules (Job Explorer, Inbox, To do, Scratchpad), and modules use the SQLite database and the agent harness. The opt-in morning brief command reads the database and is the only part that reaches outside services. Planned: more modules, and a model API behind the agent harness."
+width = 864
+columns = [160, 432, 704]
+rows = [100, 228, 356, 484, 652]
+row_gap = 40
+box_width = 240
+box_height = 88
+
+[[box]]
+id = "browser"
+label = "Browser"
+sub = ["Opens the app on 127.0.0.1"]
+col = 1
+row = 0
+color = "sage"
+
+[[box]]
+id = "core"
+label = "Core"
+sub = ["Security, shell, storage"]
+col = 1
+row = 1
+color = "sage"
+
+[[box]]
+id = "modules"
+label = "Modules"
+sub = ["Job Explorer, Inbox,", "To do, Scratchpad"]
+col = 1
+row = 2
+color = "sage"
+
+[[box]]
+id = "planned"
+label = "Planned modules"
+sub = ["Lists, Calendar view,", "Email summaries"]
+col = 2
+row = 2
+color = "sage"
+planned = true
+
+[[box]]
+id = "voice"
+label = "Morning brief command"
+sub = ["Opt-in, its own process"]
+col = 0
+row = 3
+color = "sage"
+
+[[box]]
+id = "db"
+label = "SQLite database"
+sub = ["The source of truth"]
+col = 1
+row = 3
+color = "sage"
+
+[[box]]
+id = "harness"
+label = "Agent harness"
+sub = ["Passes, guard, approvals"]
+col = 2
+row = 3
+color = "sage"
+
+[[box]]
+id = "services"
+label = "Outside services"
+sub = ["ElevenLabs, Open-Meteo,", "Runna feed"]
+col = 0
+row = 4
+color = "lavender"
+
+[[box]]
+id = "model"
+label = "Model API"
+sub = ["Planned"]
+col = 2
+row = 4
+color = "lavender"
+planned = true
+
+[[frame]]
+label = "This computer"
+boxes = ["browser", "core", "modules", "planned", "voice", "db", "harness"]
+
+[[frame]]
+label = "Outside"
+boxes = ["services", "model"]
+
+[[arrow]]
+from = "browser"
+to = "core"
+
+[[arrow]]
+from = "core"
+to = "modules"
+
+[[arrow]]
+from = "core"
+to = "planned"
+start = "right"
+planned = true
+
+[[arrow]]
+from = "modules"
+to = "db"
+
+[[arrow]]
+from = "modules"
+to = "harness"
+start_offset = 48
+
+[[arrow]]
+from = "voice"
+to = "db"
+start = "right"
+end = "left"
+
+[[arrow]]
+from = "voice"
+to = "services"
+color = "lavender"
+
+[[arrow]]
+from = "harness"
+to = "model"
+color = "lavender"
+planned = true
+
+[[legend]]
+color = "sage"
+text = "On this computer"
+
+[[legend]]
+color = "lavender"
+text = "Outside this computer"
+
+[[legend]]
+color = "planned"
+text = "Planned"

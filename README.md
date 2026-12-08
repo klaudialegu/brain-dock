@@ -112,10 +112,10 @@ Nothing else is sent. No event notes, locations, feed addresses, exact coordinat
 ## More
 
 - [Using it with your own data, backups, stats](docs/usage.md)
-- [Architecture](docs/ARCHITECTURE.md): modules, data flow, trust boundaries and approvals in one diagram
+- [Architecture](docs/ARCHITECTURE.md): modules, data flow, trust boundaries and approvals in three diagrams
 - [Design decisions](docs/decisions/README.md)
 - [Threat model](THREAT_MODEL.md): what's sensitive, what agents may never do, and what enforces each rule
-- Development: `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`, `scripts/check_quickstart.sh`
+- Development: `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`, `scripts/check_quickstart.sh`. After changing a diagram source in `docs/diagrams/` (or the palette), redraw with `uv run python scripts/render_diagrams.py`; CI fails on a stale diagram.
 - Browser tests (the Safari checklist in WebKit, on a throwaway demo database): `uv run playwright install webkit` once, then `uv run pytest e2e`. Screenshots and an `index.html` land in `e2e-artifacts/`.
 
 ## License

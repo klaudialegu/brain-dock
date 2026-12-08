@@ -1,0 +1,156 @@
+# Approval flow: who decides when an agent wants to change something.
+title = "Approval flow"
+desc = "An agent run may call read and draft tools within its pass; send and delete tools are refused. A write tool call becomes a pending approval that nothing runs automatically. The user approves or rejects it on the inbox page: an approved change runs once with exactly the proposed input, a rejected one never runs, and both are recorded in the audit log. Planned: proposals expire after 24 hours, and email actions arrive in the same queue."
+width = 864
+columns = [160, 432, 704]
+rows = [68, 180, 292, 404, 516, 628]
+row_gap = 40
+box_width = 240
+box_height = 72
+
+[[box]]
+id = "run"
+label = "Agent run"
+sub = ["Tools from its pass only"]
+col = 1
+row = 0
+
+[[box]]
+id = "refused"
+label = "Send or delete"
+sub = ["Refused, never runs"]
+col = 0
+row = 1
+
+[[box]]
+id = "tools"
+label = "Read and draft tools"
+sub = ["Run inside the pass"]
+col = 2
+row = 1
+color = "sage"
+
+[[box]]
+id = "email"
+label = "Email actions"
+sub = ["Planned: archive, label"]
+col = 0
+row = 2
+planned = true
+
+[[box]]
+id = "pending"
+label = "Pending approval"
+sub = ["Nothing runs it on its own"]
+col = 1
+row = 2
+
+[[box]]
+id = "decide"
+label = "User decides"
+sub = ["Inbox page, one item"]
+col = 1
+row = 3
+color = "lavender"
+
+[[box]]
+id = "expiry"
+label = "Expires after 24 h"
+sub = ["Planned"]
+col = 2
+row = 3
+planned = true
+
+[[box]]
+id = "once"
+label = "Runs once"
+sub = ["Exactly the proposed input"]
+col = 0
+row = 4
+color = "sage"
+
+[[box]]
+id = "rejected"
+label = "Rejected"
+sub = ["Never runs"]
+col = 2
+row = 4
+
+[[box]]
+id = "audit"
+label = "Audit log"
+sub = ["Hash chain, no content"]
+col = 1
+row = 5
+
+[[arrow]]
+from = "run"
+to = "pending"
+label = "Write call"
+
+[[arrow]]
+from = "run"
+to = "refused"
+start_offset = -40
+
+[[arrow]]
+from = "run"
+to = "tools"
+start_offset = 40
+
+[[arrow]]
+from = "email"
+to = "pending"
+start = "right"
+end = "left"
+planned = true
+
+[[arrow]]
+from = "pending"
+to = "decide"
+
+[[arrow]]
+from = "pending"
+to = "expiry"
+start = "right"
+planned = true
+
+[[arrow]]
+from = "decide"
+to = "once"
+start_offset = -40
+label = "Approve"
+
+[[arrow]]
+from = "decide"
+to = "rejected"
+start_offset = 40
+label = "Reject"
+
+[[arrow]]
+from = "once"
+to = "audit"
+start = "right"
+end_offset = -40
+
+[[arrow]]
+from = "rejected"
+to = "audit"
+start = "left"
+end_offset = 40
+
+[[legend]]
+color = "sage"
+text = "Runs"
+
+[[legend]]
+color = "lavender"
+text = "The user's decision"
+
+[[legend]]
+color = "gray"
+text = "Waits, stops or records"
+
+[[legend]]
+color = "planned"
+text = "Planned"
