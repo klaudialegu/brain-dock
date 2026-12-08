@@ -21,10 +21,11 @@ REPO = Path(__file__).resolve().parents[1]
 DIAGRAMS = REPO / "docs" / "diagrams"
 GRID = 8
 FONT = "Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
-LABEL_SIZE, SUB_SIZE, SMALL_SIZE = 13, 11.5, 11
+LABEL_SIZE, SUB_SIZE, SMALL_SIZE = 16, 13, 12
 # Average glyph widths, on the wide side so a label that passes fits in any fallback font.
-LABEL_CHAR, SUB_CHAR = 7.6, 6.4
-LEGEND_CHAR = 6.0  # legend spacing only; nothing has to fit inside it
+LABEL_CHAR, SUB_CHAR = 9.4, 7.3
+LEGEND_CHAR = 6.5  # legend spacing only; nothing has to fit inside it
+ASCENT, LABEL_STEP, SUB_STEP, DESCENT = 13, 20, 18, 3  # text block metrics, px
 PAD_X = 14
 HEAD = 6  # arrowhead length
 
@@ -36,6 +37,8 @@ def _mix(fg: str, bg: str, alpha: float) -> str:
     return "#" + "".join(f"{v:02X}" for v in mixed)
 
 
+TINT_LIGHT, TINT_DARK = 0.35, 0.16
+
 # Light: the app's own tokens (palette.py). Frames are the ring color at half strength.
 LIGHT = {
     "background": PAPER,
@@ -46,6 +49,10 @@ LIGHT = {
     "gray": MUTED,
     "sage": PALETTE["sage"].ink,
     "lavender": PALETTE["lavender"].ink,
+    # Accent boxes are filled with a light tint of their accent, light enough that the
+    # accent border keeps 3:1 against it.
+    "sage_fill": _mix(PALETTE["sage"].tint, CARD, TINT_LIGHT),
+    "lavender_fill": _mix(PALETTE["lavender"].tint, CARD, TINT_LIGHT),
 }
 # Dark: the app has no dark theme, so this set is derived from the same tokens: ink becomes
 # the background, paper the text, and the two accent hues are lightened to pass contrast.
@@ -59,6 +66,8 @@ DARK = {
     "gray": "#ABA59B",
     "sage": "#74C392",
     "lavender": "#B4A7EC",
+    "sage_fill": _mix("#74C392", DARK_BACKGROUND, TINT_DARK),
+    "lavender_fill": _mix("#B4A7EC", DARK_BACKGROUND, TINT_DARK),
 }
 THEMES = {"light": LIGHT, "dark": DARK}
 ACCENTS = ("sage", "lavender")
@@ -182,6 +191,17 @@ def _arrow(a: dict, boxes: dict[str, Box], row_gap: int) -> Arrow:
     return Arrow(tuple(pts), a.get("color", "gray"), a.get("planned", False), a.get("label", ""))
 
 
+def fill(color: str, c: dict) -> str:
+    return c[f"{color}_fill"] if color in ACCENTS else c["card"]
+
+
+def text_height(sub_lines: int) -> int:
+    """Height of a box's text block: the label, then its detail lines."""
+    if not sub_lines:
+        return ASCENT + DESCENT
+    return ASCENT + LABEL_STEP + SUB_STEP * (sub_lines - 1) + DESCENT
+
+
 def _f(n: float) -> str:
     return f"{n:.1f}".rstrip("0").rstrip(".")
 
@@ -209,17 +229,17 @@ def render(d: Diagram, theme: str) -> str:
         dash = ' stroke-dasharray="5 4"' if b.planned else ""
         out.append(
             f'<rect x="{b.x}" y="{b.y}" width="{b.w}" height="{b.h}" rx="10" '
-            f'fill="{c["card"]}" stroke="{c[b.color]}" stroke-width="1"{dash}/>'
+            f'fill="{fill(b.color, c)}" stroke="{c[b.color]}" stroke-width="1"{dash}/>'
         )
-        lines = 1 + len(b.sub)
-        top = b.cy - (lines * 16) // 2 + 12
+        top = b.cy - text_height(len(b.sub)) // 2 + ASCENT
         out.append(
             f'<text x="{b.x + PAD_X}" y="{top}" font-size="{LABEL_SIZE}" font-weight="600" '
             f'fill="{c["text"]}">{escape(b.label)}</text>'
         )
         for i, sub in enumerate(b.sub, start=1):
             out.append(
-                f'<text x="{b.x + PAD_X}" y="{top + i * 16}" font-size="{_f(SUB_SIZE)}" '
+                f'<text x="{b.x + PAD_X}" y="{top + LABEL_STEP + (i - 1) * SUB_STEP}" '
+                f'font-size="{_f(SUB_SIZE)}" '
                 f'fill="{c["muted"]}">{escape(sub)}</text>'
             )
     x = 24
@@ -233,7 +253,7 @@ def render(d: Diagram, theme: str) -> str:
         else:
             out.append(
                 f'<rect x="{x}" y="{y - 9}" width="22" height="12" rx="3" '
-                f'fill="{c["card"]}" stroke="{c[color]}" stroke-width="1"/>'
+                f'fill="{fill(color, c)}" stroke="{c[color]}" stroke-width="1"/>'
             )
         out.append(
             f'<text x="{x + 30}" y="{y + 1}" font-size="{SMALL_SIZE}" '

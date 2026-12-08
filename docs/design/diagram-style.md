@@ -19,10 +19,12 @@ uv run python scripts/render_diagrams.py --check  # exit 1 if a committed SVG is
   | Secondary text, gray strokes | `MUTED` | `#6B6862` |
   | Accent 1 | sage ink | `#4E9A6E` |
   | Accent 2 | lavender ink | `#8C7BD0` |
+  | Accent box fill | the accent's palette tint, 35% on card | sage `#ECF5EC`, lavender `#F2ECF8` |
 
-- **Dark** is derived, because the app has no dark theme: `INK` becomes the background, `PAPER` the text, boxes and frames are paper mixed into the background (9% and 5%), gray is `#ABA59B`, and the two accents are lightened to sage `#74C392` and lavender `#B4A7EC`.
+- **Dark** is derived, because the app has no dark theme: `INK` becomes the background, `PAPER` the text, boxes and frames are paper mixed into the background (9% and 5%), gray is `#ABA59B`, and the two accents are lightened to sage `#74C392` and lavender `#B4A7EC`. Accent boxes are filled with their accent at 16% on the background.
 - **Color means one thing per diagram:** at most two accents plus gray, and a small legend explains each color used, plus dashes for planned parts.
-- **Contrast** (checked in both themes): text 4.5:1 on every surface it sits on; box borders 3:1 against the box; arrows 3:1 against the background and the frames they cross. Each SVG paints its own background, so the numbers hold on any page.
+- **Accent boxes are tinted:** a box in an accent color gets a light fill of that color as well as its border, so the meaning reads at a glance. Gray boxes stay plain.
+- **Contrast** (checked in both themes): text 4.5:1 on every surface it sits on, tinted boxes included; box borders 3:1 against the box's own fill; arrows 3:1 against the background and the frames they cross. Each SVG paints its own background, so the numbers hold on any page.
 
 ## Shapes and lines
 - **Boxes:** at most 10 per diagram, all the same height, rounded corners. A short bold label and up to two lines of smaller detail text.
@@ -33,7 +35,7 @@ uv run python scripts/render_diagrams.py --check  # exit 1 if a committed SVG is
 ## Text
 - Sentence case for labels, frame names, legend entries and arrow labels. Proper names keep their capitals (Job Explorer, ElevenLabs, SQLite, API).
 - Short labels that fit the box with room to spare, measured with a wide average glyph width so they fit in any fallback font.
-- Font stack: `Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`. 13 px labels, 11.5 px detail, 11 px frames and legend.
+- Font stack: `Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`. 16 px labels, 13 px detail lines, 12 px frames, legend and arrow labels.
 - Current names only (Job Explorer, not earlier names).
 
 ## Layout

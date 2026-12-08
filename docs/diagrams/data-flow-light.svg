@@ -1,65 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="632" viewBox="0 0 880 632" role="img" aria-labelledby="data-flow-title data-flow-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="672" viewBox="0 0 792 672" role="img" aria-labelledby="data-flow-title data-flow-desc">
 <title id="data-flow-title">Data flow and trust boundaries</title>
 <desc id="data-flow-desc">Inside this computer: the browser posts to the web app with a CSRF token, the web app writes the database and starts agent runs. Only the opt-in morning brief command sends data out: a masked script to ElevenLabs, rounded coordinates to Open-Meteo, and a read-only fetch of the Runna feed. Planned: redacted text to a model API and read-only email access, both from the agent harness.</desc>
-<rect width="880" height="632" fill="#F8F5EF"/>
+<rect width="792" height="672" fill="#F8F5EF"/>
 <g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-<rect x="16" y="16" width="608" height="440" rx="16" fill="#F0ECE4"/>
-<text x="32" y="38" font-size="11" fill="#6B6862">This computer</text>
-<rect x="640" y="16" width="224" height="544" rx="16" fill="#F0ECE4"/>
-<text x="656" y="38" font-size="11" fill="#6B6862">Outside</text>
-<path d="M128 120 L128 154" fill="none" stroke="#6B6862" stroke-width="1"/>
-<path d="M124 154 L132 154 L128 160 Z" fill="#6B6862"/>
-<path d="M168 224 L168 244 L472 244 L472 258" fill="none" stroke="#6B6862" stroke-width="1"/>
-<path d="M468 258 L476 258 L472 264 Z" fill="#6B6862"/>
-<path d="M128 224 L128 348 L320 348 L320 362" fill="none" stroke="#6B6862" stroke-width="1"/>
-<path d="M316 362 L324 362 L320 368 Z" fill="#6B6862"/>
-<path d="M512 224 L512 258" fill="none" stroke="#6B6862" stroke-width="1"/>
-<path d="M508 258 L516 258 L512 264 Z" fill="#6B6862"/>
-<path d="M512 160 L512 88 L658 88" fill="none" stroke="#8C7BD0" stroke-width="1"/>
-<path d="M658 84 L658 92 L664 88 Z" fill="#8C7BD0"/>
-<path d="M600 184 L658 184" fill="none" stroke="#8C7BD0" stroke-width="1"/>
-<path d="M658 180 L658 188 L664 184 Z" fill="#8C7BD0"/>
-<path d="M600 200 L632 200 L632 296 L658 296" fill="none" stroke="#8C7BD0" stroke-width="1"/>
-<path d="M658 292 L658 300 L664 296 Z" fill="#8C7BD0"/>
-<path d="M408 400 L658 400" fill="none" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
-<path d="M658 396 L658 404 L664 400 Z" fill="#8C7BD0"/>
-<path d="M320 432 L320 504 L658 504" fill="none" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
-<path d="M658 500 L658 508 L664 504 Z" fill="#8C7BD0"/>
-<rect x="40" y="56" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
-<text x="54" y="84" font-size="13" font-weight="600" fill="#1D1B18">Browser</text>
-<text x="54" y="100" font-size="11.5" fill="#6B6862">CSRF token on posts</text>
-<rect x="40" y="160" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
-<text x="54" y="188" font-size="13" font-weight="600" fill="#1D1B18">Web app</text>
-<text x="54" y="204" font-size="11.5" fill="#6B6862">127.0.0.1 only</text>
-<rect x="424" y="160" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
-<text x="438" y="188" font-size="13" font-weight="600" fill="#1D1B18">Morning brief</text>
-<text x="438" y="204" font-size="11.5" fill="#6B6862">Keys in macOS keychain</text>
-<rect x="424" y="264" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
-<text x="438" y="292" font-size="13" font-weight="600" fill="#1D1B18">Database</text>
-<text x="438" y="308" font-size="11.5" fill="#6B6862">One local SQLite file</text>
-<rect x="232" y="368" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
-<text x="246" y="396" font-size="13" font-weight="600" fill="#1D1B18">Agent harness</text>
-<text x="246" y="412" font-size="11.5" fill="#6B6862">Network guard on runs</text>
-<rect x="664" y="56" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1"/>
-<text x="678" y="84" font-size="13" font-weight="600" fill="#1D1B18">ElevenLabs</text>
-<text x="678" y="100" font-size="11.5" fill="#6B6862">Masked script</text>
-<rect x="664" y="160" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1"/>
-<text x="678" y="188" font-size="13" font-weight="600" fill="#1D1B18">Open-Meteo</text>
-<text x="678" y="204" font-size="11.5" fill="#6B6862">Rounded coordinates</text>
-<rect x="664" y="264" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1"/>
-<text x="678" y="292" font-size="13" font-weight="600" fill="#1D1B18">Runna feed</text>
-<text x="678" y="308" font-size="11.5" fill="#6B6862">Read-only fetch</text>
-<rect x="664" y="368" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="678" y="396" font-size="13" font-weight="600" fill="#1D1B18">Model API</text>
-<text x="678" y="412" font-size="11.5" fill="#6B6862">Planned: redacted text</text>
-<rect x="664" y="472" width="176" height="64" rx="10" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="678" y="500" font-size="13" font-weight="600" fill="#1D1B18">Email provider</text>
-<text x="678" y="516" font-size="11.5" fill="#6B6862">Planned: read-only</text>
-<rect x="24" y="591" width="22" height="12" rx="3" fill="#FFFEFB" stroke="#4E9A6E" stroke-width="1"/>
-<text x="54" y="601" font-size="11" fill="#6B6862">Stays on this computer</text>
-<rect x="218" y="591" width="22" height="12" rx="3" fill="#FFFEFB" stroke="#8C7BD0" stroke-width="1"/>
-<text x="248" y="601" font-size="11" fill="#6B6862">Leaves this computer</text>
-<rect x="400" y="591" width="22" height="12" rx="3" fill="none" stroke="#6B6862" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="430" y="601" font-size="11" fill="#6B6862">Planned</text>
+<rect x="16" y="16" width="488" height="472" rx="16" fill="#F0ECE4"/>
+<text x="32" y="38" font-size="12" fill="#6B6862">This computer</text>
+<rect x="520" y="16" width="256" height="584" rx="16" fill="#F0ECE4"/>
+<text x="536" y="38" font-size="12" fill="#6B6862">Outside</text>
+<path d="M144 128 L144 162" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M140 162 L148 162 L144 168 Z" fill="#6B6862"/>
+<path d="M184 240 L184 260 L336 260 L336 274" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M332 274 L340 274 L336 280 Z" fill="#6B6862"/>
+<path d="M144 240 L144 372 L264 372 L264 386" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M260 386 L268 386 L264 392 Z" fill="#6B6862"/>
+<path d="M376 240 L376 274" fill="none" stroke="#6B6862" stroke-width="1"/>
+<path d="M372 274 L380 274 L376 280 Z" fill="#6B6862"/>
+<path d="M376 168 L376 92 L538 92" fill="none" stroke="#8C7BD0" stroke-width="1"/>
+<path d="M538 88 L538 96 L544 92 Z" fill="#8C7BD0"/>
+<path d="M480 196 L538 196" fill="none" stroke="#8C7BD0" stroke-width="1"/>
+<path d="M538 192 L538 200 L544 196 Z" fill="#8C7BD0"/>
+<path d="M480 212 L512 212 L512 316 L538 316" fill="none" stroke="#8C7BD0" stroke-width="1"/>
+<path d="M538 312 L538 320 L544 316 Z" fill="#8C7BD0"/>
+<path d="M368 428 L538 428" fill="none" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M538 424 L538 432 L544 428 Z" fill="#8C7BD0"/>
+<path d="M264 464 L264 540 L538 540" fill="none" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M538 536 L538 544 L544 540 Z" fill="#8C7BD0"/>
+<rect x="40" y="56" width="208" height="72" rx="10" fill="#ECF5EC" stroke="#4E9A6E" stroke-width="1"/>
+<text x="54" y="87" font-size="16" font-weight="600" fill="#1D1B18">Browser</text>
+<text x="54" y="107" font-size="13" fill="#6B6862">CSRF token on posts</text>
+<rect x="40" y="168" width="208" height="72" rx="10" fill="#ECF5EC" stroke="#4E9A6E" stroke-width="1"/>
+<text x="54" y="199" font-size="16" font-weight="600" fill="#1D1B18">Web app</text>
+<text x="54" y="219" font-size="13" fill="#6B6862">127.0.0.1 only</text>
+<rect x="272" y="168" width="208" height="72" rx="10" fill="#ECF5EC" stroke="#4E9A6E" stroke-width="1"/>
+<text x="286" y="199" font-size="16" font-weight="600" fill="#1D1B18">Morning brief</text>
+<text x="286" y="219" font-size="13" fill="#6B6862">Keys in macOS keychain</text>
+<rect x="272" y="280" width="208" height="72" rx="10" fill="#ECF5EC" stroke="#4E9A6E" stroke-width="1"/>
+<text x="286" y="311" font-size="16" font-weight="600" fill="#1D1B18">Database</text>
+<text x="286" y="331" font-size="13" fill="#6B6862">One local SQLite file</text>
+<rect x="160" y="392" width="208" height="72" rx="10" fill="#ECF5EC" stroke="#4E9A6E" stroke-width="1"/>
+<text x="174" y="423" font-size="16" font-weight="600" fill="#1D1B18">Agent harness</text>
+<text x="174" y="443" font-size="13" fill="#6B6862">Network guard on runs</text>
+<rect x="544" y="56" width="208" height="72" rx="10" fill="#F2ECF8" stroke="#8C7BD0" stroke-width="1"/>
+<text x="558" y="87" font-size="16" font-weight="600" fill="#1D1B18">ElevenLabs</text>
+<text x="558" y="107" font-size="13" fill="#6B6862">Masked script</text>
+<rect x="544" y="168" width="208" height="72" rx="10" fill="#F2ECF8" stroke="#8C7BD0" stroke-width="1"/>
+<text x="558" y="199" font-size="16" font-weight="600" fill="#1D1B18">Open-Meteo</text>
+<text x="558" y="219" font-size="13" fill="#6B6862">Rounded coordinates</text>
+<rect x="544" y="280" width="208" height="72" rx="10" fill="#F2ECF8" stroke="#8C7BD0" stroke-width="1"/>
+<text x="558" y="311" font-size="16" font-weight="600" fill="#1D1B18">Runna feed</text>
+<text x="558" y="331" font-size="13" fill="#6B6862">Read-only fetch</text>
+<rect x="544" y="392" width="208" height="72" rx="10" fill="#F2ECF8" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="558" y="423" font-size="16" font-weight="600" fill="#1D1B18">Model API</text>
+<text x="558" y="443" font-size="13" fill="#6B6862">Planned: redacted text</text>
+<rect x="544" y="504" width="208" height="72" rx="10" fill="#F2ECF8" stroke="#8C7BD0" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="558" y="535" font-size="16" font-weight="600" fill="#1D1B18">Email provider</text>
+<text x="558" y="555" font-size="13" fill="#6B6862">Planned: read-only</text>
+<rect x="24" y="631" width="22" height="12" rx="3" fill="#ECF5EC" stroke="#4E9A6E" stroke-width="1"/>
+<text x="54" y="641" font-size="12" fill="#6B6862">Stays on this computer</text>
+<rect x="229" y="631" width="22" height="12" rx="3" fill="#F2ECF8" stroke="#8C7BD0" stroke-width="1"/>
+<text x="259" y="641" font-size="12" fill="#6B6862">Leaves this computer</text>
+<rect x="421" y="631" width="22" height="12" rx="3" fill="none" stroke="#6B6862" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="451" y="641" font-size="12" fill="#6B6862">Planned</text>
 </g>
 </svg>

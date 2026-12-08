@@ -3,10 +3,10 @@ title = "Approval flow"
 desc = "An agent run may call read and draft tools within its pass; send and delete tools are refused. A write tool call becomes a pending approval that nothing runs automatically. The user approves or rejects it on the inbox page: an approved change runs once with exactly the proposed input, a rejected one never runs, and both are recorded in the audit log. Planned: proposals expire after 24 hours, and email actions arrive in the same queue."
 width = 864
 columns = [160, 432, 704]
-rows = [64, 168, 272, 376, 480, 584]
+rows = [68, 180, 292, 404, 516, 628]
 row_gap = 40
 box_width = 240
-box_height = 64
+box_height = 72
 
 [[box]]
 id = "run"

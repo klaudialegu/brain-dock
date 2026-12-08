@@ -153,7 +153,7 @@ def test_labels_fit_their_boxes():
             assert len(b.label) * rd.LABEL_CHAR <= room, (d.name, b.label)
             for sub in b.sub:
                 assert len(sub) * rd.SUB_CHAR <= room, (d.name, sub)
-            assert (1 + len(b.sub)) * 16 + 16 <= b.h, (d.name, b.id)
+            assert rd.text_height(len(b.sub)) + 2 * 12 <= b.h, (d.name, b.id)
 
 
 def test_svgs_load_nothing_and_run_nothing():
@@ -166,15 +166,17 @@ def test_svgs_load_nothing_and_run_nothing():
 
 
 def test_text_and_strokes_meet_contrast_in_both_themes():
-    """Text 4.5:1 on every surface it sits on; box borders 3:1 against the card they
-    outline; arrows 3:1 against the background and the frames they cross."""
+    """Text 4.5:1 on every surface it sits on, including tinted boxes; box borders 3:1
+    against the box's own fill; arrows 3:1 against the background and frames they cross."""
     for d in diagrams():
         for theme, c in rd.THEMES.items():
-            for surface in ("card", "frame", "background"):
+            for surface in ("frame", "background"):
                 assert contrast(c["muted"], c[surface]) >= 4.5, (theme, surface)
-            assert contrast(c["text"], c["card"]) >= 4.5, theme
             for color in {b.color for b in d.boxes}:
-                assert contrast(c[color], c["card"]) >= 3, (d.name, theme, color)
+                box_fill = rd.fill(color, c)
+                assert contrast(c["text"], box_fill) >= 4.5, (d.name, theme, color)
+                assert contrast(c["muted"], box_fill) >= 4.5, (d.name, theme, color)
+                assert contrast(c[color], box_fill) >= 3, (d.name, theme, color)
             for color in {a.color for a in d.arrows}:
                 for surface in ("frame", "background"):
                     assert contrast(c[color], c[surface]) >= 3, (d.name, theme, color, surface)
@@ -206,6 +208,8 @@ def test_light_colors_are_the_app_palette_tokens():
     assert light["sage"] == PALETTE["sage"].ink
     assert light["lavender"] == PALETTE["lavender"].ink
     assert light["frame"] == rd._mix(RING, PAPER, 0.5)
+    for accent in rd.ACCENTS:  # accent boxes: a light tint of the same palette color
+        assert light[f"{accent}_fill"] == rd._mix(PALETTE[accent].tint, CARD, rd.TINT_LIGHT)
     assert rd.DARK["background"] == INK and rd.DARK["text"] == PAPER
 
 

@@ -3,10 +3,10 @@ title = "System overview"
 desc = "Brain Dock on one computer: the browser talks to the core on 127.0.0.1, the core serves the modules (Job Explorer, Inbox, To do, Scratchpad), and modules use the SQLite database and the agent harness. The opt-in morning brief command reads the database and is the only part that reaches outside services. Planned: more modules, and a model API behind the agent harness."
 width = 864
 columns = [160, 432, 704]
-rows = [96, 216, 336, 456, 616]
+rows = [100, 228, 356, 484, 652]
 row_gap = 40
 box_width = 240
-box_height = 80
+box_height = 88
 
 [[box]]
 id = "browser"

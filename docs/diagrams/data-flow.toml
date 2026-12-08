@@ -1,12 +1,12 @@
 # Data flow and trust boundaries: what leaves this computer, and from where.
 title = "Data flow and trust boundaries"
 desc = "Inside this computer: the browser posts to the web app with a CSRF token, the web app writes the database and starts agent runs. Only the opt-in morning brief command sends data out: a masked script to ElevenLabs, rounded coordinates to Open-Meteo, and a read-only fetch of the Runna feed. Planned: redacted text to a model API and read-only email access, both from the agent harness."
-width = 880
-columns = [128, 320, 512, 752]
-rows = [88, 192, 296, 400, 504]
+width = 792
+columns = [144, 264, 376, 648]
+rows = [92, 204, 316, 428, 540]
 row_gap = 40
-box_width = 176
-box_height = 64
+box_width = 208
+box_height = 72
 
 [[box]]
 id = "browser"
