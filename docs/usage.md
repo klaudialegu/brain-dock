@@ -10,7 +10,7 @@ The app only listens on this machine. Open it at `http://127.0.0.1:8000` or `htt
 
 ## Inbox rules
 
-The inbox's rules read your own thresholds from a local `config.toml` (gitignored): copy `config.example.toml` to `config.toml` and edit its `[inbox]` section. Without it, an inbox run refuses to start (the app itself still runs). To fill the demo's inbox with synthetic job alerts: `uv run python -m brain_dock.modules.inbox.demo` (demo database only).
+The inbox's rules read your own thresholds from a local `config.toml` (gitignored): copy `config.example.toml` to `config.toml` and edit its `[inbox]` section. Without it, an inbox run refuses to start (the app itself still runs). To fill the demo's inbox with synthetic role alerts: `uv run python -m brain_dock.modules.inbox.demo` (demo database only).
 
 ## Backups and import
 
