@@ -28,6 +28,8 @@ Describe features plainly and briefly, as product docs. Never record where an id
 - Any plan that removes or renames tests includes the before/after `pytest --collect-only` test-ID diff, so the approved count is the real one.
 - If a new test is worth adding mid-slice, add it and report the plan change; don't fold it into a planned test just to keep the test-ID diff matching.
 - Before running a bulk rewrite across files (a regex or a script), dry-run it and read the diff before running fixers like `ruff --fix`.
+- Before a bulk rename that spares some files, list the exact files it will change and check each one against the exclusions.
+- Values written into docs (colors, counts, statuses, reasons) are copied from command output or Klaudia's own words, never typed from memory; if no source exists, write "not recorded".
 - When Klaudia asks for a list (PRs, estimates, steps), put it first in the reply as a plain bulleted list, not only as a table in the middle of a message.
 - Every check a plan promises gets a test ID in that plan, or it isn't promised.
 - Triage each scanner alert (CodeQL, Dependabot, secret scanning) by reading the flagged code before calling it a false positive; never label alerts as a group.
