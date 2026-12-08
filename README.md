@@ -8,6 +8,10 @@
 
 *Career Radar, with demo data only (fake companies).*
 
+## Demo
+
+*Coming soon: a short walkthrough recorded with demo data only.*
+
 ## Quick start (demo data)
 
 <!-- quickstart:start -->
@@ -56,6 +60,12 @@ Home shows one card per module on a calm grid: a washi-tape label in the module'
 - **Backups**: one command writes a complete, validated JSON backup of Career Radar. To-dos aren't in it yet: backups for every module are planned.
 - **Local only**: no accounts, no cloud; pages load nothing from other sites. The one exception is the optional morning brief, off unless you turn it on.
 - **On or off**: `BRAIN_DOCK_MODULES` turns a module off without touching its data ([usage](docs/usage.md#modules)).
+
+## Design principles
+
+- **The agent proposes; the user decides.** No change an agent proposes runs without the user's approval, and that's enforced in code, not in prompts ([ADR 0019](docs/decisions/0019-the-agent-proposes-the-user-decides.md)).
+
+How the parts fit together, and what stays on this computer: [Architecture](docs/ARCHITECTURE.md). Every recorded decision and why: [docs/decisions/](docs/decisions/README.md).
 
 ## Engineering highlights
 
@@ -106,7 +116,8 @@ Nothing else is sent. No event notes, locations, feed addresses, exact coordinat
 ## More
 
 - [Using it with your own data, backups, stats](docs/usage.md)
-- [Design decisions](docs/decisions/)
+- [Architecture](docs/ARCHITECTURE.md): modules, data flow, trust boundaries and approvals in one diagram
+- [Design decisions](docs/decisions/README.md)
 - [Threat model](THREAT_MODEL.md): what's sensitive, what agents may never do, and what enforces each rule
 - Development: `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`, `scripts/check_quickstart.sh`
 - Browser tests (the Safari checklist in WebKit, on a throwaway demo database): `uv run playwright install webkit` once, then `uv run pytest e2e`. Screenshots and an `index.html` land in `e2e-artifacts/`.
